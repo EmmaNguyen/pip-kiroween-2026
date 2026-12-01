@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slimmer Chip: six options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1e4d2b;--forest-d:#133620;--sun:#f7c948;--cream:#eadfc6;--cream-l:#f4ecd9;--kraft:#f1e4bc;--oak:#b98a58;--oak-l:#d1a674;--oak-d:#8d6238;
+  --display:"Lilita One",system-ui,sans-serif;--body:"Nunito",ui-rounded,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream-l);color:#2b2418;font-family:var(--body);font-weight:600;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:32px 22px 70px}
+.hl{font-family:var(--display);color:var(--sun);text-transform:uppercase;line-height:.98;letter-spacing:.015em;
+  -webkit-text-stroke:.16em var(--forest);paint-order:stroke fill;text-shadow:0 .07em 0 var(--forest-d),0 .12em .16em rgba(0,0,0,.28)}
+header{display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:28px}
+header h1{font-size:54px;margin:0}
+header p{max-width:470px;margin:0;font-size:15.5px;line-height:1.55;color:#5a4d36}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.card{background:#fff;border-radius:22px;padding:14px 14px 16px;box-shadow:0 1px 0 #e6dbbf,0 10px 26px rgba(80,60,20,.12);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.card:hover{transform:translateY(-4px)}
+.stage{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:290/215;
+  background:linear-gradient(#f1e7cf 0 62%,transparent 62%),linear-gradient(100deg,var(--oak-d),var(--oak) 35%,var(--oak-l))}
+.stage:before{content:"";position:absolute;left:0;right:0;top:62%;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(70,40,10,.22) 58px 60px),linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0));pointer-events:none}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;align-items:center;gap:10px;margin:12px 4px 4px}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:20px;color:var(--sun);
+  background:var(--forest);box-shadow:0 3px 0 var(--forest-d)}
+.badge.old{background:#9a8a6a;box-shadow:0 3px 0 #6f6248;color:#fff}
+.row h3{margin:0;font-family:var(--display);font-weight:400;font-size:20px;color:var(--forest);letter-spacing:.01em}
+.card p{margin:2px 4px 0;font-size:13.5px;line-height:1.45;color:#5a4d36}
+.meta{display:flex;gap:6px;margin:10px 4px 0;flex-wrap:wrap}
+.meta span{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e3efd6;color:var(--forest)}
+.ask{margin:34px auto 0;max-width:680px;text-align:center;font-size:15px;line-height:1.6;color:#5a4d36}
+.ask b{color:var(--forest)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="hl">Slimmer<br>Chip</h1>
+    <p>Six slim versions, all in the flat cut-out style of the design system. Same colours and markings, different build and pose. The grey one is the round Chip you found too fat, so you can compare.</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <p class="ask">Tell me a letter, or mix: <b>&ldquo;B&rsquo;s body with D&rsquo;s big head&rdquo;</b>. I can also make the tail thinner or the stripes bolder.</p>
+</div>
+
+<script>
+var O="#5e4030", BASE="#e8b47c", DARK="#8f6040", CREAM="#fdf7ec", TAIL="#dfac75", TAILHI="#f2d3a8";
+
+var V=[
+ {k:"old",tag:"Before",name:"Round Chip (current)",desc:"The shape you found too fat: wide body, short legs.",meta:["body 168 wide"],
+  body:[{cx:6,cy:-52,rx:84,ry:52}],head:{x:-48,y:-112,rx:44,ry:38},
+  feet:[{cx:-48,cy:-2,rx:16,ry:6},{cx:-20,cy:0,rx:16,ry:6},{cx:44,cy:0,rx:20,ry:7}],
+  belly:{cx:-40,cy:-34,rx:36,ry:34},
+  stripes:[["M 10 -100 C 50 -84, 80 -60, 82 -26",DARK,8],["M 0 -96 C 40 -80, 68 -58, 70 -26",CREAM,5],["M -10 -90 C 30 -74, 56 -56, 58 -26",DARK,7]],
+  tail:"M 70 -10 C 130 -14, 150 -88, 120 -138 C 108 -158, 80 -158, 82 -136 C 84 -116, 106 -86, 92 -48 Z",tailLine:"M 100 -138 C 120 -100, 116 -50, 88 -22"},
+
+ {k:"A",name:"Upright slim",desc:"Stands tall on his hind legs like a squirrel, holding an acorn. Long, narrow tail.",meta:["body 56 wide","tall"],
+  body:[{cx:8,cy:-54,rx:28,ry:52,rot:6},{cx:18,cy:-18,rx:30,ry:20}],head:{x:-16,y:-120,rx:32,ry:28},
+  paws:[{cx:-26,cy:-74,rx:8,ry:6},{cx:-10,cy:-70,rx:8,ry:6}],acorn:{x:-18,y:-84,s:.9},
+  feet:[{cx:-4,cy:-1,rx:14,ry:6},{cx:24,cy:0,rx:15,ry:6}],
+  belly:{cx:-10,cy:-52,rx:17,ry:42,rot:6},
+  stripes:[["M 20 -100 C 38 -82, 40 -52, 34 -22",DARK,5],["M 12 -98 C 28 -80, 30 -52, 24 -22",CREAM,3.5],["M 5 -94 C 18 -78, 20 -52, 14 -22",DARK,4]],
+  tail:"M 32 -24 C 64 -22, 82 -62, 72 -102 C 66 -126, 72 -146, 62 -160 C 52 -152, 46 -130, 54 -108 C 60 -86, 48 -58, 30 -48 Z",tailLine:"M 62 -150 C 66 -120, 70 -90, 58 -60"},
+
+ {k:"B",name:"Sleek all-fours",desc:"Low and long, standing on four legs as a real chipmunk does. Tail arches over the back.",meta:["body 112 long","low"],
+  body:[{cx:16,cy:-36,rx:56,ry:24,rot:-3},{cx:48,cy:-28,rx:26,ry:22}],head:{x:-50,y:-54,rx:30,ry:25},
+  limbs:[{cx:-34,cy:-14,rx:8,ry:16},{cx:-20,cy:-12,rx:8,ry:14}],
+  feet:[{cx:-36,cy:-1,rx:12,ry:5},{cx:-20,cy:0,rx:11,ry:5},{cx:56,cy:0,rx:20,ry:6}],
+  belly:{cx:-2,cy:-18,rx:46,ry:11},
+  stripes:[["M -24 -60 C 8 -68, 44 -62, 68 -44",DARK,5],["M -22 -53 C 8 -61, 44 -55, 66 -37",CREAM,3.5],["M -20 -46 C 8 -54, 44 -48, 64 -30",DARK,4.5]],
+  tail:"M 66 -42 C 108 -52, 116 -100, 94 -128 C 86 -138, 74 -132, 80 -120 C 92 -100, 84 -68, 60 -54 Z",tailLine:"M 90 -124 C 106 -98, 98 -64, 70 -50"},
+
+ {k:"C",name:"Sitting slim",desc:"A relaxed sit with the acorn at his chest. The most natural for the game's idle pose.",meta:["body 64 wide","sitting"],
+  body:[{cx:6,cy:-52,rx:32,ry:46},{cx:14,cy:-22,rx:34,ry:24}],head:{x:-22,y:-112,rx:34,ry:30},
+  paws:[{cx:-30,cy:-62,rx:8,ry:6},{cx:-14,cy:-58,rx:8,ry:6}],acorn:{x:-24,y:-70,s:.9},
+  feet:[{cx:-14,cy:-1,rx:15,ry:6},{cx:30,cy:0,rx:19,ry:6.5}],
+  belly:{cx:-14,cy:-46,rx:20,ry:36},
+  stripes:[["M 14 -96 C 42 -84, 48 -52, 38 -24",DARK,5.5],["M 6 -92 C 32 -80, 38 -52, 28 -24",CREAM,4],["M -2 -86 C 22 -74, 28 -52, 18 -24",DARK,5]],
+  tail:"M 42 -22 C 84 -26, 102 -76, 84 -114 C 76 -130, 58 -128, 60 -114 C 64 -100, 78 -82, 62 -54 C 56 -42, 48 -38, 42 -36 Z",tailLine:"M 82 -116 C 98 -84, 84 -46, 52 -30"},
+
+ {k:"D",name:"Cute slim chibi",desc:"Big head, small slender body. Keeps the sweet look from the 3D chibi, minus the belly.",meta:["body 52 wide","big head"],
+  body:[{cx:14,cy:-34,rx:26,ry:34},{cx:22,cy:-13,rx:26,ry:15}],head:{x:-8,y:-84,rx:44,ry:38},
+  paws:[{cx:-16,cy:-44,rx:8,ry:6},{cx:0,cy:-42,rx:8,ry:6}],acorn:{x:-8,y:-52,s:.85},
+  feet:[{cx:2,cy:-1,rx:12,ry:5.5},{cx:30,cy:0,rx:16,ry:5.5}],
+  belly:{cx:0,cy:-30,rx:16,ry:26},
+  stripes:[["M 28 -62 C 44 -50, 46 -30, 40 -14",DARK,4.5],["M 20 -60 C 34 -48, 36 -30, 30 -14",CREAM,3],["M 13 -56 C 24 -46, 26 -30, 20 -14",DARK,4]],
+  tail:"M 36 -16 C 76 -20, 92 -62, 76 -98 C 68 -118, 52 -114, 56 -102 C 62 -88, 68 -68, 48 -42 Z",tailLine:"M 74 -100 C 86 -76, 76 -44, 48 -26"},
+
+ {k:"E",name:"Alert, very tall",desc:"Meerkat-style lookout. Thinnest of all, with a long upright tail. Good for a 'something is wrong' state.",meta:["body 46 wide","tallest"],
+  body:[{cx:6,cy:-66,rx:23,ry:62,rot:5},{cx:14,cy:-14,rx:26,ry:15}],head:{x:-12,y:-142,rx:28,ry:25},
+  paws:[{cx:-12,cy:-98,rx:7,ry:5.5},{cx:2,cy:-95,rx:7,ry:5.5}],
+  feet:[{cx:-6,cy:-1,rx:13,ry:5.5},{cx:20,cy:0,rx:15,ry:5.5}],
+  belly:{cx:-8,cy:-72,rx:13,ry:52,rot:5},
+  stripes:[["M 14 -120 C 30 -96, 32 -60, 26 -22",DARK,4.5],["M 8 -118 C 22 -96, 24 -60, 18 -22",CREAM,3],["M 2 -114 C 14 -94, 16 -60, 10 -22",DARK,4]],
+  tail:"M 22 -20 C 58 -26, 68 -70, 56 -110 C 50 -134, 62 -152, 52 -178 C 40 -164, 30 -142, 36 -118 C 44 -88, 38 -60, 20 -48 Z",tailLine:"M 50 -170 C 52 -140, 52 -100, 44 -64"},
+
+ {k:"F",name:"Mid-hop",desc:"Caught in a bound, legs stretched, tail streaming. A lively pose for celebrations.",meta:["body 100 long","lifted"],lift:-20,
+  body:[{cx:10,cy:-48,rx:50,ry:20,rot:10},{cx:46,cy:-38,rx:24,ry:22}],head:{x:-48,y:-74,rx:28,ry:24},
+  limbs:[{cx:-46,cy:-44,rx:20,ry:6,rot:-14},{cx:80,cy:-24,rx:24,ry:7,rot:22}],
+  paws:[{cx:-64,cy:-50,rx:9,ry:5,rot:-14},{cx:100,cy:-16,rx:11,ry:5,rot:22}],
+  belly:{cx:-4,cy:-34,rx:42,ry:10,rot:10},
+  stripes:[["M -22 -66 C 8 -74, 40 -68, 62 -52",DARK,5],["M -20 -59 C 8 -67, 40 -61, 60 -45",CREAM,3.5],["M -18 -52 C 8 -60, 40 -54, 58 -38",DARK,4.5]],
+  tail:"M 62 -52 C 104 -70, 136 -60, 158 -78 C 154 -52, 118 -34, 66 -34 Z",tailLine:"M 68 -46 C 106 -56, 132 -56, 152 -72"}
+];
+
+function ell(s){return '<ellipse cx="'+s.cx+'" cy="'+s.cy+'" rx="'+s.rx+'" ry="'+s.ry+'"'+(s.rot?' transform="rotate('+s.rot+' '+s.cx+' '+s.cy+')"':'')+'/>'}
+function qp(a,b,c,d,e,f,w,col){return '<path d="M '+a+' '+b+' Q '+c+' '+d+' '+e+' '+f+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'}
+function acorn(a){return '<g transform="translate('+a.x+' '+a.y+') scale('+a.s+')"><path d="M -10 0 C -11 -9, 11 -9, 10 0 C 10 9, 0 15, 0 15 C 0 15, -10 9, -10 0 Z" fill="#c9844a" stroke="'+O+'" stroke-width="1.8"/><path d="M -12 -1 C -12 -12, 12 -12, 12 -1 Z" fill="#7d5233" stroke="'+O+'" stroke-width="1.8" stroke-linejoin="round"/><path d="M 0 -10 l 1 -5" stroke="'+O+'" stroke-width="1.8" stroke-linecap="round"/></g>'}
+
+function chip(v){
+  var id=v.k, h=v.head, hx=h.x, hy=h.y, rx=h.rx, ry=h.ry;
+  var snout={cx:hx-rx*.8,cy:hy+ry*.25,rx:rx*.3,ry:ry*.32};
+  var cheek={cx:hx-rx*.32,cy:hy+ry*.4,rx:rx*.58,ry:ry*.52};
+  var neck={cx:hx-rx*.35,cy:hy+ry*.62,rx:rx*.7,ry:ry*.42};
+  var shapes=v.body.concat([{cx:hx,cy:hy,rx:rx,ry:ry},snout,cheek]).concat(v.limbs||[]);
+  var merged=shapes.map(ell).join('');
+  var s='<svg viewBox="-120 -200 290 215" xmlns="http://www.w3.org/2000/svg"><defs>'
+    +'<clipPath id="c'+id+'">'+merged+'</clipPath><clipPath id="t'+id+'"><path d="'+v.tail+'"/></clipPath>'
+    +'<filter id="b'+id+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>';
+  // soft contact shadow, smaller when lifted
+  var lift=v.lift||0;
+  s+='<ellipse cx="6" cy="5" rx="'+(lift?44:60)+'" ry="'+(lift?5:7)+'" fill="#2a1a08" opacity="'+(lift?.2:.32)+'" filter="url(#b'+id+')"/>';
+  s+='<g transform="translate(0 '+lift+')">';
+  // far ear + tail
+  s+='<ellipse cx="'+(hx+rx*.62)+'" cy="'+(hy-ry*.88)+'" rx="'+(rx*.24)+'" ry="'+(rx*.28)+'" transform="rotate(16 '+(hx+rx*.62)+' '+(hy-ry*.88)+')" fill="#cf965e" stroke="'+O+'" stroke-width="2"/>';
+  s+='<path d="'+v.tail+'" fill="'+TAIL+'" stroke="'+O+'" stroke-width="2" stroke-linejoin="round"/>';
+  s+='<g clip-path="url(#t'+id+')"><path d="'+v.tailLine+'" stroke="'+TAILHI+'" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/><path d="'+v.tailLine+'" stroke="#a5734c" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".5" transform="translate(-8 0)"/></g>';
+  // single merged outline, then fill
+  s+='<g fill="'+O+'" stroke="'+O+'" stroke-width="4.4" stroke-linejoin="round">'+merged+'</g><g fill="'+BASE+'">'+merged+'</g>';
+  // markings, clipped to the silhouette
+  s+='<g clip-path="url(#c'+id+')">';
+  s+=ell({cx:v.belly.cx,cy:v.belly.cy,rx:v.belly.rx,ry:v.belly.ry,rot:v.belly.rot}).replace('<ellipse','<ellipse fill="'+CREAM+'"');
+  v.stripes.forEach(function(p){s+='<path d="'+p[0]+'" stroke="'+p[1]+'" stroke-width="'+p[2]+'" fill="none" stroke-linecap="round"/>'});
+  s+=[cheek,snout,neck].map(function(e){return ell(e).replace('<ellipse','<ellipse fill="'+CREAM+'"')}).join('');
+  s+=qp(hx-rx*.8,hy-ry*.38,hx-rx*.1,hy-ry*.5,hx+rx*.75,hy-ry*.6,ry*.13,CREAM);
+  s+=qp(hx-rx*.82,hy-ry*.12,hx-rx*.1,hy-ry*.2,hx+rx*.8,hy-ry*.3,ry*.15,DARK);
+  s+=qp(hx-rx*.78,hy+ry*.1,hx-rx*.1,hy+ry*.02,hx+rx*.8,hy-ry*.06,ry*.12,CREAM);
+  s+=qp(hx+rx*.05,hy-ry*1.0,hx+rx*.45,hy-ry*.85,hx+rx*.95,hy-ry*.4,ry*.12,DARK);
+  s+='</g>';
+  // near ear
+  var ex=hx+rx*.05, ey=hy-ry*1.0;
+  s+='<ellipse cx="'+ex+'" cy="'+ey+'" rx="'+(rx*.27)+'" ry="'+(rx*.31)+'" transform="rotate(-10 '+ex+' '+ey+')" fill="'+BASE+'" stroke="'+O+'" stroke-width="2"/>';
+  s+='<ellipse cx="'+ex+'" cy="'+(ey+1)+'" rx="'+(rx*.15)+'" ry="'+(rx*.2)+'" transform="rotate(-10 '+ex+' '+ey+')" fill="#f2bdb3"/>';
+  // feet and paws (cream, outlined)
+  (v.feet||[]).concat(v.paws||[]).forEach(function(f){s+='<g fill="'+CREAM+'" stroke="'+O+'" stroke-width="1.9">'+ell(f)+'</g>'});
+  if(v.acorn) s+=acorn(v.acorn);
+  // face
+  var exx=hx-rx*.4, eyy=hy-ry*.1;
+  s+='<ellipse cx="'+exx+'" cy="'+eyy+'" rx="'+(ry*.2)+'" ry="'+(ry*.25)+'" fill="#26170d"/><circle cx="'+(exx+ry*.06)+'" cy="'+(eyy-ry*.09)+'" r="'+(ry*.085)+'" fill="#fff"/>';
+  s+='<ellipse cx="'+(hx-rx*.4)+'" cy="'+(hy+ry*.4)+'" rx="'+(rx*.2)+'" ry="'+(ry*.12)+'" fill="#f3a9a1" opacity=".55" filter="url(#b'+id+')"/>';
+  var nx=hx-rx*1.02, ny=hy+ry*.15;
+  s+='<path d="M '+(nx-1)+' '+(ny-3)+' q 5 -2 6 3 q -1 4 -5 4 q -4 -2 -1 -7 Z" fill="#ec9ea6" stroke="'+O+'" stroke-width="1.1" stroke-linejoin="round"/>';
+  s+='<path d="M '+(nx+2)+' '+(ny+4)+' q 0 5 5 6" stroke="'+O+'" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  s+='<g stroke="'+O+'" stroke-width=".95" stroke-linecap="round" fill="none" opacity=".75">'
+    +'<path d="M '+(nx+8)+' '+(ny+1)+' Q '+(nx-12)+' '+(ny-3)+' '+(nx-30)+' '+(ny-8)+'"/>'
+    +'<path d="M '+(nx+8)+' '+(ny+4)+' Q '+(nx-12)+' '+(ny+5)+' '+(nx-28)+' '+(ny+9)+'"/>'
+    +'<path d="M '+(nx+9)+' '+(ny+7)+' Q '+(nx-8)+' '+(ny+13)+' '+(nx-22)+' '+(ny+22)+'"/></g>';
+  s+='</g></svg>';
+  return s;
+}
+
+var grid=document.getElementById('grid');
+V.forEach(function(v){
+  var d=document.createElement('div');d.className='card';
+  d.innerHTML='<div class="stage">'+chip(v)+'</div><div class="row"><span class="badge'+(v.tag?' old':'')+'">'+(v.tag?'&bull;':v.k)+'</span><h3>'+v.name+'</h3></div><p>'+v.desc+'</p>'
+    +'<div class="meta">'+v.meta.map(function(m){return '<span>'+m+'</span>'}).join('')+'</div>';
+  grid.appendChild(d);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+/* Public dashboard: hide the mock-only preview controls, the seed counter and the tabs that have no live data. */
+.preview,.pvbtn,#seedbtn,#berries,.ckr,#clkTx,#clkIc,.tabs button:not([data-t="growth"]){display:none !important}
+.tabs{grid-template-columns:1fr}

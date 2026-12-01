@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip's Tree House</title>
+<meta name="description" content="An old phone grows a seedling. Pip the squirrel tells you how it's doing.">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:18px;--wood-dd:#2e1806;--ink:#3e2410;--ink2:#6e4a22;--leaf:#5fae35;
+--font:"M PLUS Rounded 1c",ui-rounded,system-ui,sans-serif;
+--nail:radial-gradient(circle,#f8dc9f 0 1.3px,#b9853f 1.8px 2.2px,#3b200a 2.7px 3.2px,transparent 3.6px);
+--grain:repeating-linear-gradient(92deg,#00000016 0 2px,transparent 2px 9px,#ffffff0d 9px 10px,transparent 10px 17px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);font-weight:500;color:var(--ink);-webkit-font-smoothing:antialiased;background:#24140a;line-height:1.5;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 75% at 50% 0%,#0000 35%,#000a 100%),repeating-linear-gradient(90deg,#0000 0 92px,#00000060 92px 95px,#ffffff0c 95px 96px),linear-gradient(#5a361b,#2d190b)}
+a{color:inherit}
+.ol{color:#fff6e0;text-shadow:0 2px 0 var(--wood-dd),2px 0 0 var(--wood-dd),-2px 0 0 var(--wood-dd),0 -2px 0 var(--wood-dd),1.5px 1.5px 0 var(--wood-dd),-1.5px -1.5px 0 var(--wood-dd),1.5px -1.5px 0 var(--wood-dd),-1.5px 1.5px 0 var(--wood-dd)}
+.wood{background:var(--grain),linear-gradient(#b0773f,#83501f);border:2.5px solid var(--wood-dd);box-shadow:inset 0 2px 0 #e2aa6a,inset 0 -3px 0 #5e3515,0 3px 0 var(--wood-dd)}
+.frame{position:relative;border-radius:12px;padding:6px;border:2.5px solid var(--wood-dd);
+ background:var(--nail) left 0 top 0/8px 8px no-repeat,var(--nail) right 0 top 0/8px 8px no-repeat,var(--nail) left 0 bottom 0/8px 8px no-repeat,var(--nail) right 0 bottom 0/8px 8px no-repeat,var(--grain),linear-gradient(#b27941,#84501f);
+ box-shadow:inset 0 2px 0 #e2aa6a,inset 0 -3px 0 #5a3214,0 3px 0 var(--wood-dd)}
+.pa{position:relative;border-radius:7px;padding:18px;background:linear-gradient(#fff6dd,#fcebc4);box-shadow:inset 0 0 0 2px #7a4a1e}
+.wrap{min-width:0;max-width:1120px;margin:0 auto;padding:var(--g);display:flex;flex-direction:column;gap:calc(var(--g)*2)}
+.top{display:flex;align-items:center;gap:12px;height:52px;padding:0 14px;border-radius:12px}
+.top b{font-size:19px;font-weight:800;color:#fff6e0}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{font-weight:800;font-size:14px;color:#fff6e0;text-decoration:none;padding:5px 11px;border-radius:8px}
+.top nav a:hover{background:#0002}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:calc(var(--g)*1.5);align-items:center}
+.tagline{display:inline-block;font-size:13px;font-weight:800;padding:3px 12px;border-radius:99px;margin-bottom:10px;color:#fff6e0}
+.hero h1{margin:0 0 12px;font-size:52px;line-height:1.12;font-weight:800;color:#fff6e0}
+.hero p.lead{margin:0 0 20px;font-size:19px;font-weight:700;color:#f6e2bd}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);padding:11px 20px;border-radius:11px;border:2.5px solid var(--wood-dd);background:#ffd54a;box-shadow:inset 0 2px 0 #fff3b0,0 4px 0 var(--wood-dd)}
+.btn.alt{background:#fff6dd;box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--wood-dd)}
+.scene{border-radius:7px;overflow:hidden;aspect-ratio:16/11;box-shadow:0 0 0 2px var(--wood-dd)}
+.scene img{display:block;width:100%;height:100%;object-fit:cover}
+.say{margin-top:22px}
+.say .pa{padding:20px 18px 14px;font-weight:800;font-size:16px}
+.plq{position:absolute;z-index:2;top:-15px;left:16px;padding:1px 12px 2px;border-radius:7px;font-size:14px;font-weight:800}
+.plq b{color:#ffa23b;text-shadow:none}
+.live .pa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:14px 20px}
+.dot{width:11px;height:11px;border-radius:50%;background:#4cc23a;box-shadow:0 0 0 4px #4cc23a33}
+.live .k{font-size:13px;font-weight:800;color:var(--ink2)}
+.live .v{font-size:20px;font-weight:800}
+.live .v small{font-size:13px;color:#3a7a18;margin-left:4px}
+.live .when{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink2)}
+h2{margin:0 0 14px;font-size:28px;font-weight:800;text-align:center;color:#fff6e0}
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch}
+.arrow{display:grid;place-items:center;font-size:26px;color:#ffd54a;font-weight:800;text-shadow:0 2px 0 var(--wood-dd)}
+.step .pa{height:100%;text-align:center}
+.step .ic{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:30px;background:#fffaf0;border:2.5px solid #6b3d17;margin:0 auto 10px}
+.step h3{margin:0;font-size:18px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g)}
+.feat .pa{height:100%;padding:14px}
+.feat h3{margin:0;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;height:100%}
+.feat h3 span{font-size:22px}
+.cta{text-align:center}
+.cta .btns{justify-content:center}
+footer{text-align:center;color:#d8bf94;font-size:13px;font-weight:700;padding-bottom:10px}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:38px}
+ .feat{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ :root{--g:14px}
+ .top nav{display:none}
+ .hero h1{font-size:31px}.hero p.lead{font-size:16.5px}
+ .btn{flex:1 1 0;min-width:0;justify-content:center;font-size:14.5px;padding:10px 8px;white-space:normal;text-align:center}
+ .flow{grid-template-columns:minmax(0,1fr)}.arrow{height:30px;transform:rotate(90deg)}
+ h2{font-size:23px}
+ .live .pa{gap:8px 18px;padding:12px 14px}.live .when{margin-left:0;width:100%}
+ .step .pa{display:grid;grid-template-columns:44px 1fr;column-gap:12px;text-align:left;padding:14px}
+ .step .ic{width:44px;height:44px;font-size:24px;margin:0;grid-row:1/3}
+ .step h3{align-self:end}
+ .feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat h3{font-size:14.5px}
+}
+
+/* ---- Kiroween hero: compact, cute, a little alive ---- */
+:root{--kiro:#8b5cf6;--kiro2:#5b2bb5;--pumpkin:#ff8a2a}
+.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:center;margin-top:-4px}
+.kw{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#fff;padding:4px 12px 5px;border-radius:99px;margin-bottom:10px;
+ background:linear-gradient(135deg,#a77bff,var(--kiro) 50%,var(--kiro2));border:2.5px solid #2a1150;box-shadow:inset 0 2px 0 #fff5,0 3px 0 #2a1150}
+.kw i{font-style:normal;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.hero h1{font-size:44px;margin:0 0 8px;line-height:1.1}
+.hero p.lead{font-size:17px;margin:0 0 14px}
+.mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 6px;border-radius:99px;background:#fff6dd;border:2.5px solid var(--wood-dd);box-shadow:0 3px 0 var(--wood-dd);font-size:16px}
+.pill i{font-style:normal}.pill b{font-weight:800}
+.mini .when{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#f3d9a4;margin-left:4px}
+.mini .dot{width:9px;height:9px;border-radius:50%;background:#4cc23a;box-shadow:0 0 0 3px #4cc23a44;animation:pulse 2s ease-in-out infinite}
+.scene{position:relative;aspect-ratio:1770/1186}
+.scene img{object-fit:fill}
+.fx,.fx *{pointer-events:none}
+.fx{position:absolute;inset:0}
+.fx>i,.fx>b{position:absolute}
+.glow{width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border-radius:50%;background:radial-gradient(circle,#ffe7a0cc,#ffd25a55 35%,#0000 68%);mix-blend-mode:screen;animation:flick 3.2s ease-in-out infinite}
+.glow.g2{animation-duration:2.7s;animation-delay:-1.3s}
+.tw{width:2.2%;aspect-ratio:1;margin:-1.1% 0 0 -1.1%;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#fff3a0aa 40%,#0000 70%);animation:tw 1.8s ease-in-out infinite}
+.win{position:absolute;left:69.6%;top:23.6%;width:17.6%;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.win .bat{position:absolute;top:30%;left:-30%;font-size:clamp(9px,1.6vw,20px);animation:bat 7s linear infinite;filter:drop-shadow(0 1px 0 #0005)}
+.win .bat.b2{top:52%;font-size:clamp(7px,1.2vw,15px);animation-duration:9s;animation-delay:-4.5s}
+.win .cloud{position:absolute;top:18%;left:-40%;width:40%;height:14%;border-radius:99px;background:#fff;opacity:.75;animation:cloud 16s linear infinite}
+.steam{width:1.2%;height:5%;border-radius:99px;background:linear-gradient(#fff0,#fffd);filter:blur(1.5px);transform-origin:bottom;animation:steam 2.6s ease-out infinite}
+.steam.s2{animation-delay:-1.3s}
+.ghost{left:13%;top:41%;font-size:clamp(16px,2.6vw,34px);animation:ghost 4s ease-in-out infinite;filter:drop-shadow(0 4px 4px #0003)}
+.pump{left:22.5%;top:51%;font-size:clamp(14px,2.2vw,28px);transform-origin:50% 100%;animation:wob 3s ease-in-out infinite;filter:drop-shadow(0 0 8px #ff9a2acc)}
+.spk{width:2.4%;aspect-ratio:1;background:#fff8cf;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spk 2.4s ease-in-out infinite}
+.mote{width:.7%;aspect-ratio:1;border-radius:50%;background:#fff8d8;opacity:0;animation:mote 6s ease-in-out infinite}
+.bunting{position:absolute;left:21%;right:29%;top:1%;height:8%;display:flex;justify-content:space-between;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+.bunting:before{content:"";position:absolute;left:-2%;right:-2%;top:6%;height:40%;border-bottom:2px solid #4a2c12;border-radius:0 0 50% 50%}
+.bunting span{position:relative;width:7%;height:100%;clip-path:polygon(0 18%,100% 18%,50% 100%);background:var(--pumpkin)}
+.bunting span:nth-child(3n+2){background:var(--kiro)}.bunting span:nth-child(3n){background:#3a2a4a}
+.bunting span:nth-child(1),.bunting span:nth-child(9){top:-12%}.bunting span:nth-child(2),.bunting span:nth-child(8){top:4%}.bunting span:nth-child(3),.bunting span:nth-child(7){top:14%}.bunting span:nth-child(4),.bunting span:nth-child(6){top:20%}.bunting span:nth-child(5){top:22%}
+.say{position:absolute;left:2.5%;bottom:3.5%;max-width:36%;display:flex;flex-direction:column;padding:6px 12px 8px;border-radius:14px;background:#fff6ddf2;border:2.5px solid var(--wood-dd);box-shadow:0 3px 0 var(--wood-dd);font-size:15px;font-weight:800;line-height:1.3;animation:bob 3s ease-in-out infinite}
+.say:after{content:"";position:absolute;right:-12px;bottom:12px;border:7px solid transparent;border-left:12px solid var(--wood-dd)}
+.say b{font-size:12px;color:#c0651f}
+@keyframes flick{0%,100%{opacity:.75;transform:scale(1)}20%{opacity:1}45%{opacity:.85;transform:scale(1.06)}55%{opacity:.6}70%{opacity:.95}}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes bat{0%{transform:translate(0,0)}25%{transform:translate(140%,-25%) scaleY(.7)}50%{transform:translate(280%,10%)}75%{transform:translate(420%,-20%) scaleY(.7)}100%{transform:translate(560%,0)}}
+@keyframes cloud{to{transform:translateX(350%)}}
+@keyframes steam{0%{opacity:0;transform:translateY(0) scaleY(.5)}30%{opacity:.8}100%{opacity:0;transform:translateY(-90%) translateX(40%) scaleY(1.2)}}
+@keyframes ghost{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(8%,-18%) rotate(5deg)}}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes spk{0%,60%,100%{opacity:0;transform:scale(.3)}75%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}30%{opacity:.8}100%{opacity:0;transform:translate(-120%,260%)}}
+@keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #4cc23a00}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:16px}.hero h1{font-size:34px}}
+@media(max-width:640px){
+ .hero h1{font-size:28px}.hero p.lead{font-size:15px;margin-bottom:10px}
+ .mini{margin-bottom:12px}.pill{font-size:14px;padding:4px 10px 5px}
+ .say{font-size:12.5px;padding:4px 9px 6px;max-width:52%}.say b{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){.fx *,.bunting,.say,.kw i,.mini .dot{animation:none!important}}
+
+/* ---- How it works: three cute steps joined by a vine ---- */
+.hw{margin-bottom:18px}
+.hflow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1fr);align-items:center}
+.hs{position:relative;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 16px;border-radius:20px;
+ background:linear-gradient(#fff8e6,#fcebc4);border:3px solid var(--wood-dd);box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 #ecd3a0,0 5px 0 var(--wood-dd),0 12px 22px #0005;
+ transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.hs:hover{transform:translateY(-4px) rotate(-1deg)}
+.hn{position:absolute;top:-13px;left:-11px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--ink);
+ background:radial-gradient(circle at 35% 30%,#fff3a8,#ffd54a 55%,#e9a92a);border:2.5px solid var(--wood-dd);box-shadow:inset 0 -2px 0 #c98a1c,0 3px 0 var(--wood-dd)}
+.hic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;border:3px solid var(--wood-dd);box-shadow:inset 0 -5px 0 #0002,inset 0 3px 0 #fff8}
+.hic span{display:inline-block;animation:hbob 2.6s ease-in-out infinite}
+.c1 .hic{background:radial-gradient(circle at 40% 30%,#f1e8ff,#cdb6ff)}
+.c2 .hic{background:radial-gradient(circle at 40% 30%,#e8f7ff,#a9dcff)}.c2 .hic span{animation-delay:-.9s}
+.c3 .hic{background:radial-gradient(circle at 40% 30%,#ffeedd,#ffc28a)}.c3 .hic span{animation-delay:-1.8s}
+.ht{min-width:0}
+.ht b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.ht small{display:block;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--ink2);line-height:1.3}
+.hl{position:relative;height:30px}
+.hl i{position:absolute;left:6px;right:6px;top:50%;height:0;border-top:4px dotted #9ad66b;filter:drop-shadow(0 2px 0 var(--wood-dd))}
+.hl em{position:absolute;left:50%;top:50%;font-style:normal;font-size:20px;transform:translate(-50%,-60%);animation:hsway 3s ease-in-out infinite;filter:drop-shadow(0 2px 0 #0006)}
+@keyframes hbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hsway{0%,100%{transform:translate(-50%,-60%) rotate(-12deg)}50%{transform:translate(-50%,-60%) rotate(12deg)}}
+@media(max-width:900px){.hflow{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)}.hs{flex-direction:column;text-align:center;gap:8px;padding:16px 10px 14px}.hl em{display:none}}
+@media(max-width:640px){
+ .hflow{grid-template-columns:minmax(0,1fr)}
+ .hs{flex-direction:row;text-align:left;gap:12px;padding:10px 14px 10px 12px;border-radius:16px}
+ .hic{width:50px;height:50px;font-size:25px}
+ .ht b{font-size:17px}.ht small{font-size:13px}
+ .hl{height:26px}
+ .hl i{left:50%;right:auto;top:2px;bottom:2px;height:auto;border-top:0;border-left:4px dotted #9ad66b;margin-left:-2px}
+ .hl em{display:block;font-size:16px;transform:translate(-10%,-50%)}
+ @keyframes hsway{0%,100%{transform:translate(-10%,-50%) rotate(-12deg)}50%{transform:translate(-10%,-50%) rotate(12deg)}}
+}
+@media(prefers-reduced-motion:reduce){.hic span,.hl em{animation:none}.hs{transition:none}}
+
+/* ---- demo video ---- */
+.demo h2{display:flex;align-items:center;justify-content:center;gap:10px}
+.dlen{font-size:14px;padding:3px 11px 4px;border-radius:99px;color:#fff;text-shadow:none;background:linear-gradient(135deg,#a77bff,#8b5cf6 50%,#5b2bb5);border:2.5px solid #2a1150;box-shadow:0 3px 0 #2a1150}
+.dframe{max-width:860px;margin:0 auto}
+.dvid{border-radius:8px;overflow:hidden;background:#1a0e06;box-shadow:0 0 0 2px var(--wood-dd)}
+.dvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1a0e06}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top wood"><b class="ol">&#128063;&#65039; Pip&rsquo;s Tree House</b>
+ <nav><a class="ol" href="#how">How it works</a><a class="ol" href="#demo">Demo</a></nav></header>
+
+<section class="hero">
+ <div class="htxt">
+  <span class="kw">&#127875; Kiroween project <i>&#128123;</i></span>
+  <h1 class="ol">An old phone grows a&nbsp;seedling</h1>
+  <p class="lead">Pip the squirrel tells you how it&rsquo;s doing.</p>
+  <div class="mini" aria-live="polite">
+   <span class="pill"><i>&#127777;&#65039;</i><b id="warm">&mdash;</b></span>
+   <span class="pill"><i>&#128167;</i><b id="air">&mdash;</b></span>
+   <span class="when"><span class="dot"></span><span id="when">Live from the plant</span></span>
+  </div>
+  <div class="btns"><a class="btn" href="/dashboard">&#127793; See it live</a><a class="btn alt" href="#how">How it works</a></div>
+ </div>
+ <div class="hpic">
+  <div class="frame"><div class="scene" id="scene">
+   <img src="/about/scene.jpg" alt="Pip the squirrel in the tree house next to the seedling jar">
+   <div class="bunting" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+   <div class="fx" aria-hidden="true">
+    <i class="glow" style="left:29%;top:25%"></i><i class="glow g2" style="left:71.5%;top:19%"></i>
+    <i class="tw" style="left:19%;top:37%"></i><i class="tw" style="left:38.5%;top:25%;animation-delay:-.6s"></i><i class="tw" style="left:61.5%;top:25%;animation-delay:-1.2s"></i><i class="tw" style="left:71.6%;top:30%;animation-delay:-.3s"></i><i class="tw" style="left:81.2%;top:37.2%;animation-delay:-.9s"></i>
+    <div class="win"><i class="cloud"></i></div>
+    <i class="steam" style="left:45%;top:79%"></i><i class="steam s2" style="left:46.6%;top:79%"></i>
+    <i class="spk" style="left:70.5%;top:66%"></i><i class="spk" style="left:80%;top:70%;animation-delay:-1.1s"></i>
+    <i class="mote" style="left:74%;top:44%"></i><i class="mote" style="left:79%;top:52%;animation-delay:-2.4s"></i><i class="mote" style="left:84%;top:47%;animation-delay:-4s"></i>
+   </div>
+   <div class="say"><b>Pip</b><span id="say">Boo! Ca is growing &#127793;</span></div>
+  </div></div>
+ </div>
+</section>
+
+<section id="how">
+ <h2 class="ol hw">How it works</h2>
+ <ol class="hflow">
+  <li class="hs c1"><span class="hn">1</span><div class="hic"><span>&#128241;</span></div><div class="ht"><b>Old phone</b><small>Snaps a photo every hour</small></div></li>
+  <li class="hl" aria-hidden="true"><i></i><em>&#127807;</em></li>
+  <li class="hs c2"><span class="hn">2</span><div class="hic"><span>&#10024;</span></div><div class="ht"><b>AI</b><small>Reads the thermometer</small></div></li>
+  <li class="hl" aria-hidden="true"><i></i><em>&#127807;</em></li>
+  <li class="hs c3"><span class="hn">3</span><div class="hic"><span>&#128063;&#65039;</span></div><div class="ht"><b>Pip</b><small>Tells you if Ca is happy</small></div></li>
+ </ol>
+</section>
+
+<section id="demo" class="demo">
+ <h2 class="ol">Watch the demo <span class="dlen">30 s</span></h2>
+ <div class="frame dframe"><div class="dvid">
+  <video controls playsinline preload="none" poster="/about/demo-poster.jpg" width="1280" height="720">
+   <source src="/about/demo.mp4" type="video/mp4">
+   <a href="/about/demo.mp4">Download the demo video</a>
+  </video>
+ </div></div>
+</section>
+
+<section class="feat">
+ <div class="frame"><div class="pa"><h3><span>&#128269;</span>No sensor wiring</h3></div></div>
+ <div class="frame"><div class="pa"><h3><span>&#127793;</span>Counts sprouts</h3></div></div>
+ <div class="frame"><div class="pa"><h3><span>&#128267;</span>Runs on a 2016 phone</h3></div></div>
+ <div class="frame"><div class="pa"><h3><span>&#128274;</span>Photos stay private</h3></div></div>
+</section>
+
+<section class="cta">
+ <div class="btns"><a class="btn" href="/dashboard">&#127793; See it live</a><a class="btn alt" href="#demo">&#9654;&#65039; Watch the demo</a></div>
+</section>
+
+<footer>Made by Emma &middot; Kiroween 2026</footer>
+</div>
+
+<script>
+(function () {
+  var warm = document.getElementById("warm"), air = document.getElementById("air"), when = document.getElementById("when");
+  function ago(ms) {
+    var m = Math.round(ms / 60000);
+    if (m < 1) return "just now";
+    if (m < 60) return m + " min ago";
+    return Math.round(m / 60) + " h ago";
+  }
+  function show(el, txt) { el.textContent = txt; }
+  // Public summary only. No token, no photo. Falls back to a dash if the relay is unreachable.
+  fetch("/api/summary", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      if (j.reading) {
+        show(warm, Math.round(j.reading.temp_c * 10) / 10 + " \u00B0C");
+        show(air, Math.round(j.reading.humidity_rh) + " %");
+        show(when, "Updated " + ago(j.now - j.reading.t));
+      }
+    })
+    .catch(function () { show(when, "Offline right now"); });
+})();
+</script>
+</body>
+</html>

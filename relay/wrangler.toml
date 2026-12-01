@@ -1,0 +1,53 @@
+name = "plant"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+# Serves the built dashboard (and the phone app at /phone/) from the same
+# address as the API, so no CORS is needed. Only /api/* runs the Worker.
+[assets]
+directory = "../dashboard/dist"
+binding = "ASSETS"
+# Every request runs the Worker first, so plain http:// is always redirected to https://.
+run_worker_first = true
+
+# Create with: npx wrangler kv namespace create PLANT_KV
+# then paste the printed id below.
+[[kv_namespaces]]
+binding = "PLANT_KV"
+id = "69fb8c9339cc48e29ecefca8a49f0b50"
+
+# Workers AI: reads the thermometer display in a manually sent photo.
+[ai]
+binding = "AI"
+
+# Anonymous page diagnostics (separate from plant data). Read with: npm run diag
+[[d1_databases]]
+binding = "DIAG"
+database_name = "plant-diag"
+database_id = "1ebc0f7b-ec78-41e9-98d1-0150f3385e04"
+migrations_dir = "migrations"
+
+# Strict per-IP limit on token requests (20/min), one Durable Object per IP.
+[[durable_objects.bindings]]
+name = "AUTH_GUARD"
+class_name = "AuthGuard"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AuthGuard"]
+
+# Approximate per-IP limit on anonymous diagnostics (30/min). Nothing secret here.
+[[ratelimits]]
+name = "DIAG_LIMITER"
+namespace_id = "1002"
+simple = { limit = 30, period = 60 }
+
+# Approximate per-IP limit on the public welcome-page summary (60/min, read-only).
+[[ratelimits]]
+name = "SUMMARY_LIMITER"
+namespace_id = "1003"
+simple = { limit = 60, period = 60 }
+
+# Daily cleanup of diagnostics older than 7 days.
+[triggers]
+crons = ["17 3 * * *"]

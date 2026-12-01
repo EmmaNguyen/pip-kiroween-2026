@@ -1,0 +1,17 @@
+{
+  "name": "plant-relay",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "diag": "node scripts/diag.mjs",
+    "tail": "wrangler tail --format pretty",
+    "photo": "node scripts/photo.mjs",
+    "sprouts": "node scripts/sprouts.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

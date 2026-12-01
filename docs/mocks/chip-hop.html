@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chip, hop animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1e4d2b;--forest-d:#133620;--sun:#f7c948;--sun-l:#ffe17a;--sun-d:#d9a521;--cream:#eadfc6;--cream-l:#f4ecd9;--kraft:#f1e4bc;--oak:#b98a58;--oak-l:#d1a674;--oak-d:#8d6238;
+  --display:"Lilita One",system-ui,sans-serif;--body:"Nunito",ui-rounded,system-ui,sans-serif;--pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream-l);color:#2b2418;font-family:var(--body);font-weight:600;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:30px 22px 70px}
+.hl{font-family:var(--display);color:var(--sun);text-transform:uppercase;line-height:.98;letter-spacing:.015em;
+  -webkit-text-stroke:.16em var(--forest);paint-order:stroke fill;text-shadow:0 .07em 0 var(--forest-d),0 .12em .16em rgba(0,0,0,.28)}
+.cap{font-family:var(--display);color:var(--sun-l);-webkit-text-stroke:.2em var(--forest);paint-order:stroke fill;text-shadow:0 .08em 0 var(--forest-d)}
+header{display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+header h1{font-size:52px;margin:0}
+header p{max-width:470px;margin:0;font-size:15.5px;line-height:1.55;color:#5a4d36}
+h2{font-family:var(--display);font-weight:400;font-size:28px;color:var(--forest);margin:44px 0 6px}
+.lead{margin:0 0 16px;font-size:14.5px;line-height:1.55;color:#5a4d36;max-width:660px}
+.panel{background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 0 #e6dbbf,0 10px 26px rgba(80,60,20,.12)}
+
+/* stage: wall + oak floor */
+.stage{position:relative;border-radius:18px;overflow:hidden;
+  background:linear-gradient(#f3e9d1 0 62%,transparent 62%),linear-gradient(100deg,var(--oak-d),var(--oak) 35%,var(--oak-l))}
+.stage:before{content:"";position:absolute;left:0;right:0;top:62%;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(70,40,10,.22) 58px 60px),linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0));pointer-events:none}
+.hero{aspect-ratio:16/10;max-height:560px}
+.hopper{position:absolute;left:50%;bottom:6%;width:62%;transform:translateX(-50%);will-change:transform}
+.hopper svg{display:none;width:100%;height:auto}
+.hopper svg.on{display:block}
+.shadow{position:absolute;left:50%;bottom:5%;width:34%;height:5.5%;transform:translateX(-46%);border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(40,25,5,.55),rgba(40,25,5,0) 70%);will-change:transform,opacity}
+.ttl{position:absolute;left:0;right:0;top:6%;text-align:center;font-size:clamp(28px,5.4vw,56px);pointer-events:none}
+.ring{position:absolute;right:4%;top:6%;width:82px;height:82px;border-radius:50%;border:9px solid var(--forest);display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 30%,#f9efd1,var(--kraft));box-shadow:0 7px 14px rgba(0,0,0,.2)}
+.ring span{font-family:var(--display);font-size:44px;line-height:1;color:var(--sun);-webkit-text-stroke:.16em var(--forest);paint-order:stroke fill;padding-top:3px}
+.ring small{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:16px;font-family:var(--display);white-space:nowrap;color:var(--sun-l);-webkit-text-stroke:.2em var(--forest);paint-order:stroke fill}
+.ring.pop span{animation:pop .45s var(--pop)}
+@keyframes pop{40%{transform:scale(1.35)}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-8%;font-style:normal;font-size:26px;opacity:0}
+.confetti i.go{animation:fall 1.5s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(520%) rotate(260deg)}}
+.controls{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--display);font-size:18px;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;border:0;color:#fff;padding:9px 20px 10px;border-radius:999px;
+  background:linear-gradient(#ffd964,var(--sun) 55%,var(--sun-d));-webkit-text-stroke:.16em var(--forest);paint-order:stroke fill;text-shadow:0 .06em 0 var(--forest-d);
+  box-shadow:0 0 0 3px var(--forest),0 6px 0 3px var(--forest-d),0 10px 14px rgba(0,0,0,.25);transition:transform .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 3px var(--forest),0 2px 0 3px var(--forest-d)}
+.btn.sec{background:linear-gradient(#f9efd1,var(--kraft));color:var(--forest);-webkit-text-stroke:0;text-shadow:none}
+.controls label{font-size:13.5px;font-weight:800;color:#5a4d36;display:flex;align-items:center;gap:8px;margin-left:8px}
+.controls input{accent-color:var(--forest)}
+
+/* keyframe strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.strip .stage{aspect-ratio:290/215}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.strip h3{margin:10px 4px 2px;font-family:var(--display);font-weight:400;font-size:18px;color:var(--forest)}
+.strip p{margin:0 4px;font-size:13px;line-height:1.45;color:#5a4d36}
+.tl{display:flex;gap:0;margin-top:14px;border-radius:12px;overflow:hidden;font-size:12px;font-weight:800;text-align:center}
+.tl div{padding:8px 4px;color:var(--forest)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:9px 12px;border-bottom:1px solid #eadfc2;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#7a6a4c}
+td:first-child{font-weight:800;color:var(--forest);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="hl">Chip<br>hops!</h1>
+    <p>Option F, brought to life: a crouch, a leap and a landing, drawn as three poses and played in a loop. The shadow on the floor stretches and shrinks with his height, like a real cut-out.</p>
+  </header>
+
+  <div class="panel">
+    <div class="stage hero" id="hero">
+      <div class="ttl hl">Perfect day!</div>
+      <div class="ring" id="ring"><span id="count">7</span><small>streak</small></div>
+      <div class="shadow" id="shadow"></div>
+      <div class="hopper" id="hopper"></div>
+      <div class="confetti" id="confetti"></div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="again">Hop again</button>
+      <button class="btn sec" id="pause">Pause</button>
+      <label><input type="checkbox" id="auto" checked> Loop every 3 s</label>
+      <label>Speed <input type="range" id="speed" min=".6" max="1.6" step=".1" value="1"></label>
+    </div>
+  </div>
+
+  <h2>The three poses</h2>
+  <p class="lead">Each is a separate drawing with the same colours and markings. The game swaps between them and moves the whole figure up and down.</p>
+  <div class="strip" id="strip"></div>
+  <div class="tl" id="tl"></div>
+
+  <h2>Timing</h2>
+  <div class="panel">
+    <table>
+      <tr><th>Phase</th><th>Pose</th><th>Motion</th><th>Time</th></tr>
+      <tr><td>1 &middot; Anticipate</td><td>Crouch, eyes open</td><td>Body drops 4%, shadow widens slightly</td><td>0.35 s</td></tr>
+      <tr><td>2 &middot; Leap</td><td>Stretched, happy ^ ^ eyes</td><td>Rises in an arc (sine), peak 24% of the scene height, shadow shrinks to 55%</td><td>0.60 s</td></tr>
+      <tr><td>3 &middot; Land</td><td>Landing, tail trailing</td><td>Squash on touch-down, then settle</td><td>0.25 s</td></tr>
+      <tr><td>4 &middot; Settle</td><td>Crouch</td><td>Streak ring pops, acorns rain down</td><td>0.40 s</td></tr>
+    </table>
+    <p style="font-size:13px;color:#6b5d44;margin:12px 4px 0;line-height:1.5">When to play it: a perfect plant check, a new streak day, a new collection item, or tapping Chip. With reduced-motion turned on the page shows only the leap pose.</p>
+  </div>
+</div>
+
+<script>
+var O="#5e4030", BASE="#e8b47c", DARK="#8f6040", CREAM="#fdf7ec", TAIL="#dfac75", TAILHI="#f2d3a8";
+
+var POSES={
+ crouch:{name:"1 · Crouch",desc:"Winding up. Low and compact, eyes on the target.",
+  body:[{cx:16,cy:-30,rx:46,ry:24,rot:-4},{cx:46,cy:-24,rx:28,ry:22}],head:{x:-40,y:-48,rx:30,ry:26},
+  limbs:[{cx:-28,cy:-12,rx:8,ry:12},{cx:-14,cy:-10,rx:8,ry:11}],
+  feet:[{cx:-30,cy:-1,rx:12,ry:5},{cx:-14,cy:0,rx:11,ry:5},{cx:56,cy:0,rx:20,ry:6}],
+  belly:{cx:0,cy:-14,rx:40,ry:10},
+  stripes:[["M -16 -52 C 10 -58, 40 -52, 62 -38",DARK,5],["M -14 -46 C 10 -52, 40 -46, 60 -32",CREAM,3.5],["M -12 -40 C 10 -46, 40 -40, 58 -26",DARK,4.5]],
+  tail:"M 62 -34 C 100 -40, 108 -84, 92 -108 C 86 -116, 76 -112, 80 -102 C 88 -86, 80 -60, 58 -46 Z",tailLine:"M 88 -104 C 100 -84, 92 -56, 66 -42"},
+ leap:{name:"2 · Leap",desc:"Fully stretched, legs reaching, tail streaming back, happy eyes.",happy:true,
+  body:[{cx:10,cy:-48,rx:50,ry:20,rot:10},{cx:46,cy:-38,rx:24,ry:22}],head:{x:-48,y:-74,rx:28,ry:24},
+  limbs:[{cx:-46,cy:-44,rx:20,ry:6,rot:-14},{cx:80,cy:-24,rx:24,ry:7,rot:22}],
+  paws:[{cx:-64,cy:-50,rx:9,ry:5,rot:-14},{cx:100,cy:-16,rx:11,ry:5,rot:22}],
+  belly:{cx:-4,cy:-34,rx:42,ry:10,rot:10},
+  stripes:[["M -22 -66 C 8 -74, 40 -68, 62 -52",DARK,5],["M -20 -59 C 8 -67, 40 -61, 60 -45",CREAM,3.5],["M -18 -52 C 8 -60, 40 -54, 58 -38",DARK,4.5]],
+  tail:"M 62 -52 C 104 -70, 136 -60, 158 -78 C 154 -52, 118 -34, 66 -34 Z",tailLine:"M 68 -46 C 106 -56, 132 -56, 152 -72"},
+ land:{name:"3 · Land",desc:"Touch-down. Front paws reach the floor, tail still swinging through.",happy:true,
+  body:[{cx:14,cy:-32,rx:52,ry:22,rot:-2},{cx:48,cy:-26,rx:26,ry:20}],head:{x:-46,y:-50,rx:30,ry:25},
+  limbs:[{cx:-34,cy:-12,rx:8,ry:14},{cx:-20,cy:-10,rx:8,ry:12}],
+  feet:[{cx:-36,cy:-1,rx:12,ry:5},{cx:-20,cy:0,rx:11,ry:5},{cx:56,cy:0,rx:20,ry:6}],
+  belly:{cx:0,cy:-16,rx:44,ry:10},
+  stripes:[["M -20 -56 C 10 -62, 42 -56, 66 -42",DARK,5],["M -18 -50 C 10 -56, 42 -50, 64 -36",CREAM,3.5],["M -16 -44 C 10 -50, 42 -44, 62 -30",DARK,4.5]],
+  tail:"M 66 -38 C 110 -44, 128 -76, 150 -70 C 140 -52, 112 -40, 66 -28 Z",tailLine:"M 72 -34 C 108 -42, 128 -62, 146 -66"}
+};
+
+function ell(s){return '<ellipse cx="'+s.cx+'" cy="'+s.cy+'" rx="'+s.rx+'" ry="'+s.ry+'"'+(s.rot?' transform="rotate('+s.rot+' '+s.cx+' '+s.cy+')"':'')+'/>'}
+function qp(a,b,c,d,e,f,w,col){return '<path d="M '+a+' '+b+' Q '+c+' '+d+' '+e+' '+f+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>'}
+
+function chip(v,id,shadow){
+  var h=v.head, hx=h.x, hy=h.y, rx=h.rx, ry=h.ry;
+  var snout={cx:hx-rx*.8,cy:hy+ry*.25,rx:rx*.3,ry:ry*.32};
+  var cheek={cx:hx-rx*.32,cy:hy+ry*.4,rx:rx*.58,ry:ry*.52};
+  var neck={cx:hx-rx*.35,cy:hy+ry*.62,rx:rx*.7,ry:ry*.42};
+  var shapes=v.body.concat([{cx:hx,cy:hy,rx:rx,ry:ry},snout,cheek]).concat(v.limbs||[]);
+  var merged=shapes.map(ell).join('');
+  var s='<svg viewBox="-120 -200 290 215" xmlns="http://www.w3.org/2000/svg"><defs>'
+    +'<clipPath id="c'+id+'">'+merged+'</clipPath><clipPath id="t'+id+'"><path d="'+v.tail+'"/></clipPath>'
+    +'<filter id="b'+id+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>';
+  if(shadow) s+='<ellipse cx="6" cy="5" rx="60" ry="7" fill="#2a1a08" opacity=".32" filter="url(#b'+id+')"/>';
+  s+='<ellipse cx="'+(hx+rx*.62)+'" cy="'+(hy-ry*.88)+'" rx="'+(rx*.24)+'" ry="'+(rx*.28)+'" transform="rotate(16 '+(hx+rx*.62)+' '+(hy-ry*.88)+')" fill="#cf965e" stroke="'+O+'" stroke-width="2"/>';
+  s+='<path d="'+v.tail+'" fill="'+TAIL+'" stroke="'+O+'" stroke-width="2" stroke-linejoin="round"/>';
+  s+='<g clip-path="url(#t'+id+')"><path d="'+v.tailLine+'" stroke="'+TAILHI+'" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/><path d="'+v.tailLine+'" stroke="#a5734c" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".5" transform="translate(-8 0)"/></g>';
+  s+='<g fill="'+O+'" stroke="'+O+'" stroke-width="4.4" stroke-linejoin="round">'+merged+'</g><g fill="'+BASE+'">'+merged+'</g>';
+  s+='<g clip-path="url(#c'+id+')">';
+  s+=ell(v.belly).replace('<ellipse','<ellipse fill="'+CREAM+'"');
+  v.stripes.forEach(function(p){s+='<path d="'+p[0]+'" stroke="'+p[1]+'" stroke-width="'+p[2]+'" fill="none" stroke-linecap="round"/>'});
+  s+=[cheek,snout,neck].map(function(e){return ell(e).replace('<ellipse','<ellipse fill="'+CREAM+'"')}).join('');
+  s+=qp(hx-rx*.8,hy-ry*.38,hx-rx*.1,hy-ry*.5,hx+rx*.75,hy-ry*.6,ry*.13,CREAM);
+  s+=qp(hx-rx*.82,hy-ry*.12,hx-rx*.1,hy-ry*.2,hx+rx*.8,hy-ry*.3,ry*.15,DARK);
+  s+=qp(hx-rx*.78,hy+ry*.1,hx-rx*.1,hy+ry*.02,hx+rx*.8,hy-ry*.06,ry*.12,CREAM);
+  s+=qp(hx+rx*.05,hy-ry*1.0,hx+rx*.45,hy-ry*.85,hx+rx*.95,hy-ry*.4,ry*.12,DARK);
+  s+='</g>';
+  var ex=hx+rx*.05, ey=hy-ry*1.0;
+  s+='<ellipse cx="'+ex+'" cy="'+ey+'" rx="'+(rx*.27)+'" ry="'+(rx*.31)+'" transform="rotate(-10 '+ex+' '+ey+')" fill="'+BASE+'" stroke="'+O+'" stroke-width="2"/>';
+  s+='<ellipse cx="'+ex+'" cy="'+(ey+1)+'" rx="'+(rx*.15)+'" ry="'+(rx*.2)+'" transform="rotate(-10 '+ex+' '+ey+')" fill="#f2bdb3"/>';
+  (v.feet||[]).concat(v.paws||[]).forEach(function(f){s+='<g fill="'+CREAM+'" stroke="'+O+'" stroke-width="1.9">'+ell(f)+'</g>'});
+  var exx=hx-rx*.4, eyy=hy-ry*.1;
+  if(v.happy) s+='<path d="M '+(exx-ry*.24)+' '+(eyy+ry*.04)+' q '+(ry*.24)+' '+(-ry*.46)+' '+(ry*.48)+' 0" stroke="#26170d" stroke-width="'+(ry*.12)+'" fill="none" stroke-linecap="round"/>';
+  else s+='<ellipse cx="'+exx+'" cy="'+eyy+'" rx="'+(ry*.2)+'" ry="'+(ry*.25)+'" fill="#26170d"/><circle cx="'+(exx+ry*.06)+'" cy="'+(eyy-ry*.09)+'" r="'+(ry*.085)+'" fill="#fff"/>';
+  s+='<ellipse cx="'+(hx-rx*.4)+'" cy="'+(hy+ry*.4)+'" rx="'+(rx*.2)+'" ry="'+(ry*.12)+'" fill="#f3a9a1" opacity="'+(v.happy?.75:.55)+'" filter="url(#b'+id+')"/>';
+  var nx=hx-rx*1.02, ny=hy+ry*.15;
+  s+='<path d="M '+(nx-1)+' '+(ny-3)+' q 5 -2 6 3 q -1 4 -5 4 q -4 -2 -1 -7 Z" fill="#ec9ea6" stroke="'+O+'" stroke-width="1.1" stroke-linejoin="round"/>';
+  s+=v.happy?'<path d="M '+(nx+2)+' '+(ny+4)+' q 1 7 8 5" stroke="'+O+'" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M '+(nx+3)+' '+(ny+8)+' q 4 5 8 1 z" fill="#e8737e"/>'
+                 :'<path d="M '+(nx+2)+' '+(ny+4)+' q 0 5 5 6" stroke="'+O+'" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+  s+='<g stroke="'+O+'" stroke-width=".95" stroke-linecap="round" fill="none" opacity=".75">'
+    +'<path d="M '+(nx+8)+' '+(ny+1)+' Q '+(nx-12)+' '+(ny-3)+' '+(nx-30)+' '+(ny-8)+'"/>'
+    +'<path d="M '+(nx+8)+' '+(ny+4)+' Q '+(nx-12)+' '+(ny+5)+' '+(nx-28)+' '+(ny+9)+'"/>'
+    +'<path d="M '+(nx+9)+' '+(ny+7)+' Q '+(nx-8)+' '+(ny+13)+' '+(nx-22)+' '+(ny+22)+'"/></g>';
+  return s+'</svg>';
+}
+
+// ----- static strips -----
+var strip=document.getElementById('strip'), keys=['crouch','leap','land'];
+keys.forEach(function(k,i){
+  var v=POSES[k], d=document.createElement('div');
+  d.innerHTML='<div class="panel" style="padding:10px"><div class="stage">'+chip(v,'s'+k,true).replace('<svg','<svg style="transform:translateY('+(k==='leap'?-14:0)+'px)"')+'</div><h3>'+v.name+'</h3><p>'+v.desc+'</p></div>';
+  strip.appendChild(d.firstChild);
+});
+var tl=document.getElementById('tl');
+[['Anticipate',.35,'#e3efd6'],['Leap',.6,'#fbe9a8'],['Land',.25,'#f9d9c0'],['Settle',.4,'#e6dcc2']].forEach(function(p){
+  var e=document.createElement('div');e.style.flex=p[1];e.style.background=p[2];e.textContent=p[0]+' '+p[1]+'s';tl.appendChild(e)});
+
+// ----- animation -----
+var hopper=document.getElementById('hopper'), shadow=document.getElementById('shadow'), hero=document.getElementById('hero');
+var svgs={};
+keys.forEach(function(k){hopper.insertAdjacentHTML('beforeend',chip(POSES[k],'h'+k,false));svgs[k]=hopper.lastElementChild});
+function show(k){keys.forEach(function(n){svgs[n].classList.toggle('on',n===k)})}
+var D={crouch:.35,leap:.6,land:.25,settle:.4}, TOTAL=1.6;
+var speed=1, paused=false, t0=performance.now(), confettiDone=false, streak=7;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pose(t){
+  // returns {pose, lift 0..1, squash}
+  if(t<D.crouch){var p=t/D.crouch;return {k:'crouch',lift:0,sy:1-.06*Math.sin(p*Math.PI/2),sx:1+.04*p}}
+  t-=D.crouch;
+  if(t<D.leap){var q=t/D.leap;return {k:'leap',lift:Math.sin(q*Math.PI),sy:1+.05*Math.sin(q*Math.PI),sx:1-.03*Math.sin(q*Math.PI)}}
+  t-=D.leap;
+  if(t<D.land){var r=t/D.land;return {k:'land',lift:0,sy:1-.08*Math.sin(r*Math.PI),sx:1+.06*Math.sin(r*Math.PI)}}
+  return {k:'crouch',lift:0,sy:1,sx:1};
+}
+function render(t){
+  var s=pose(t), h=hero.clientHeight;
+  show(s.k);
+  hopper.style.transform='translate(-50%,'+(-s.lift*h*.24)+'px) scale('+s.sx+','+s.sy+')';
+  hopper.style.transformOrigin='50% 100%';
+  shadow.style.transform='translateX(-46%) scale('+(1-.45*s.lift)+')';
+  shadow.style.opacity=(1-.5*s.lift);
+  if(t>D.crouch+D.leap+D.land-.02&&!confettiDone){confettiDone=true;celebrate()}
+}
+function celebrate(){
+  var c=document.getElementById('confetti'), n=14;
+  for(var i=0;i<n;i++){var e=document.createElement('i');e.textContent='\uD83C\uDF30';e.style.left=(6+Math.random()*88)+'%';e.style.animationDelay=(Math.random()*.4)+'s';e.style.fontSize=(20+Math.random()*14)+'px';
+    c.appendChild(e);void e.offsetWidth;e.classList.add('go');(function(el){setTimeout(function(){el.remove()},2200)})(e)}
+  streak++;document.getElementById('count').textContent=streak;var r=document.getElementById('ring');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');
+}
+var clock=0, last=performance.now();
+function restart(){clock=0;confettiDone=false;paused=false;document.getElementById('pause').textContent='Pause'}
+document.getElementById('again').onclick=restart;
+document.getElementById('pause').onclick=function(){paused=!paused;this.textContent=paused?'Resume':'Pause'};
+document.getElementById('speed').oninput=function(){speed=+this.value};
+var fixed=location.hash.match(/t=([\d.]+)/);
+if(fixed){render(+fixed[1])}
+else if(RM){show('leap');hopper.style.transform='translate(-50%,0)'}
+else{
+  show('crouch');
+  (function loop(now){
+    var dt=Math.min((now-last)/1000,.1);last=now;
+    if(!paused)clock+=dt*speed;
+    var auto=document.getElementById('auto').checked;
+    if(auto&&clock>3){clock=0;confettiDone=false}
+    render(Math.min(clock,TOTAL));
+    requestAnimationFrame(loop);
+  })(last);
+}
+</script>
+</body>
+</html>

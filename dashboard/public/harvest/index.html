@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2c1d0d">
+<title>Pip's Tree House: plant dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/harvest/harvest.css?v=11">
+<link rel="stylesheet" href="/harvest/public.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="preview wood ol" id="pv">
+    <b>Preview</b><div class="seg" id="segMood"></div>
+    <b>Growth</b><div class="seg" id="segStage"></div><b>Time</b><input type="range" id="hour" min="0" max="23.75" step="0.25" value="12" aria-label="Hour of day"><span class="tm" id="hourLbl">12:00 pm</span><button class="live" id="liveBtn" type="button">Live</button><button class="go ol" id="goPlant" type="button">&#9654; Pip plants a seed</button>
+  </div>
+
+  <div class="sign wood"><h1 class="ol">Pip&rsquo;s Tree House</h1><span id="sub">Little cabbage &middot; planted inside the giant tree &middot; LECA and water</span><button class="pvbtn ol" id="pvBtn" type="button" aria-expanded="false" aria-controls="pv">&#9881; Preview</button></div>
+
+  <div class="layout">
+    <!-- ================= left ================= -->
+    <div class="col">
+      <div class="L">
+        <div class="sbox"><div class="scene" id="scene">
+          <svg class="bg" id="bg" viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <div class="beam" id="beam"></div>
+          <div class="wglow"></div>
+          <i class="mote" style="left:72%;top:44%;animation-delay:0s"></i><i class="mote" style="left:79%;top:52%;animation-delay:-2s"></i>
+          <i class="mote" style="left:68%;top:60%;animation-delay:-4s"></i><i class="mote" style="left:76%;top:68%;animation-delay:-1s"></i>
+          <i class="mote" style="left:83%;top:46%;animation-delay:-5s"></i>
+          <button class="basket" id="basket" type="button" aria-label="Pip's seed basket: tap to plant a seed"></button>
+          <div class="plot" id="plot"><span class="slot" id="slot0" style="left:13%"></span><span class="slot" id="slot1" style="left:93%"></span></div>
+          <div class="shd jshd"></div><div class="jarwrap" id="jarwrap"></div>
+          <div class="shd cshd" id="cshd"></div>
+          <div class="chipwrap" id="chipwrap"><div class="spd"></div><div class="emote" id="emote">&hearts;</div></div>
+          <div class="seedfly" id="seedfly" hidden></div>
+          <div class="ambient" id="ambient"></div>
+          <div class="lglow" style="left:29%;top:24%"></div><div class="lglow" style="left:71.5%;top:17.5%"></div>
+          <i class="spk" style="left:70%;top:50%;animation-delay:0s"></i><i class="spk" style="left:84%;top:46%;animation-delay:-1s;width:10px;height:10px"></i>
+          <i class="spk" style="left:76%;top:36%;animation-delay:-1.8s;width:11px;height:11px"></i><i class="spk" style="left:66%;top:42%;animation-delay:-.6s;width:9px;height:9px"></i>
+          <div class="tint" id="tint"></div>
+
+          <div class="hud">
+            <div class="col2">
+              <div class="cal wood"><div class="season ol" id="season">Seed</div><div class="date"><span id="hDay">Day 0</span><span class="ckr"><span id="clkIc">&#9728;&#65039;</span><span id="clkTx">12:00 pm</span></span><span class="wx" id="wx" hidden></span></div></div>
+              <div class="berries wood" id="berries" title="Plant health"></div>
+            </div>
+            <div class="col2 r">
+              <div class="hrt wood ol"><div class="hrts" id="hearts"></div><b id="score">100</b></div>
+              <button class="seedbtn wood ol" id="seedbtn" type="button" title="Pip plants a seed"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="8" ry="6.2" fill="#8a5a2c" stroke="#2e1806" stroke-width="2"/><ellipse cx="9.5" cy="11" rx="3" ry="1.6" fill="#d7a566"/></svg><b id="seedN">5</b> seeds</button>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="dialog">
+          <div class="portrait wood" id="portrait"><span id="portraitIn"></span></div>
+          <div class="dbox" id="dbox">
+            <div class="name wood ol"><span>Pip</span><span class="hrtmini" id="nameHeart"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.3 0 3.6 1.3 6 3.7 2.4-2.4 3.7-3.7 6-3.7 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg></span></div>
+            <p id="say"></p><p class="fact" id="fact"></p><div class="tipl" id="tip"></div><i class="nxt">&#9660;</i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= right ================= -->
+    <div class="col">
+      <div class="card">
+        <h2>Plant check</h2><div class="meta" id="readSub">10:12</div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+
+      <div class="R">
+        <div class="tabs" id="tabs">
+          <button data-t="growth" class="on"><span>&#127793;</span>Growth</button>
+        </div>
+        <div class="card" id="panel"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Live readings from the plant sensor. Updated every minute.</div>
+</div>
+
+<div class="toast" id="toast"><b id="toastIc"></b><div><small id="toastLbl">Pip noticed</small><span id="toastTx"></span></div></div>
+
+<script src="/harvest/harvest.js?v=11"></script>
+<script src="/harvest/jarpop.js?v=11"></script>
+</body>
+</html>

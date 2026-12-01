@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Plant camera</title>
+    <style>
+      /* Compact: the start screen and the running screen each fit one phone screen (360x560). */
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 10px 12px; font-family: ui-rounded, system-ui, sans-serif; background: #fff8e8; color: #5a3a2e; }
+      main { max-width: 460px; margin: 0 auto; display: grid; gap: 8px; }
+      h1 { margin: 0; font-size: 19px; line-height: 1.2; }
+      label { display: grid; gap: 3px; font-weight: 700; font-size: 13px; }
+      input, select, button { font: inherit; font-size: 15px; padding: 8px 10px; border: 2.5px solid #5a3a2e; border-radius: 10px; background: #fff; color: inherit; }
+      button { font-weight: 800; background: #ffd54a; box-shadow: 0 3px 0 #5a3a2e; cursor: pointer; }
+      button:active { transform: translateY(2px); box-shadow: 0 1px 0 #5a3a2e; }
+      button.stop { background: #ffb3a8; }
+      button.small { padding: 6px 10px; font-size: 13px; }
+      .stack { display: grid; gap: 8px; }
+      .actions { display: flex; gap: 8px; }
+      .actions > button { flex: 1; min-width: 0; }
+      .actions > #photo { flex: 2; }
+      .stage { position: relative; overflow: hidden; border: 2.5px solid #5a3a2e; border-radius: 12px; background: #222; }
+      .stage video { display: block; width: 100%; height: 36vh; min-height: 150px; max-height: 300px; object-fit: cover; }
+      /* Analysis frame: the dimmed area is ignored when leaf colour is checked. */
+      .frame { position: absolute; border: 2px solid #ffd54a; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5); cursor: move; touch-action: none; }
+      .frame .h { position: absolute; width: 26px; height: 26px; background: #ffd54a; border: 2.5px solid #5a3a2e; border-radius: 8px; touch-action: none; }
+      .frame .h[data-c="nw"] { left: 3px; top: 3px; cursor: nwse-resize; }
+      .frame .h[data-c="ne"] { right: 3px; top: 3px; cursor: nesw-resize; }
+      .frame .h[data-c="sw"] { left: 3px; bottom: 3px; cursor: nesw-resize; }
+      .frame .h[data-c="se"] { right: 3px; bottom: 3px; cursor: nwse-resize; }
+      .frame #frame-label { position: absolute; left: 36px; top: 5px; padding: 1px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 11px; font-weight: 800; pointer-events: none; }
+      .ratios { display: flex; flex-wrap: wrap; gap: 5px; }
+      .rbtn { padding: 5px 9px; font-size: 12.5px; border-width: 2px; border-radius: 8px; box-shadow: 0 2px 0 #5a3a2e; background: #fff; }
+      .rbtn.on { background: #ffd54a; }
+      .panel { padding: 8px 12px; border: 2.5px solid #5a3a2e; border-radius: 12px; background: #fff; font-size: 13px; line-height: 1.4; }
+      .hint { font-size: 12px; line-height: 1.35; opacity: 0.75; margin: 0; }
+      .banner { padding: 8px 12px; border: 2.5px solid #5a3a2e; border-radius: 12px; font-weight: 800; font-size: 13px; line-height: 1.35; box-shadow: 0 3px 0 #5a3a2e; }
+      .banner-ok { background: #b8f0a4; }
+      .banner-info { background: #fff3a8; }
+      .banner-err { background: #ffc4bb; }
+      .debug-note { background: #e7f4ff; }
+      label.check { display: flex; align-items: flex-start; font-weight: 600; font-size: 13px; line-height: 1.35; }
+      label.check input { width: 20px; height: 20px; margin: 0 8px 0 0; padding: 0; flex: none; }
+      label.inline { display: flex; align-items: center; gap: 8px; }
+      label.inline select { flex: 1; min-width: 0; }
+      .token-row { display: flex; gap: 8px; }
+      .token-row input { flex: 1; min-width: 0; font-family: ui-monospace, Menlo, monospace; }
+      .token-row button { flex: none; white-space: nowrap; }
+      details.fold { padding: 2px 12px; border: 2.5px solid #e3d9cb; border-radius: 12px; background: #fff; }
+      details.fold > summary { cursor: pointer; padding: 6px 0; font-weight: 800; font-size: 13px; }
+      details.fold[open] { padding-bottom: 10px; }
+      details.fold[open] > * + * { margin-top: 8px; }
+      .foot { font-size: 11px; line-height: 1.35; opacity: 0.6; margin: 0; text-align: center; }
+      .foot code { font-size: 11px; }
+      /* While the camera runs, hide what is only needed to start. */
+      .is-running .setup-only { display: none !important; }
+      #debug { display: grid; gap: 10px; padding: 12px; border: 3px dashed #2b5f8a; border-radius: 14px; background: #f3f9ff; }
+      #debug h2 { margin: 0; font-size: 16px; color: #2b5f8a; }
+      .dbg-row { display: grid; grid-template-columns: 160px 1fr; gap: 10px; align-items: start; }
+      #dbg-canvas { width: 160px; height: 120px; border: 2px solid #2b5f8a; border-radius: 8px; image-rendering: pixelated; background: #222; }
+      .legend { font-size: 12px; line-height: 1.6; }
+      .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+      .dbg-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+      #dbg-log { margin: 0; max-height: 260px; overflow: auto; padding: 8px; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; background: #10202e; color: #cfe8ff; border-radius: 8px; }
+      [hidden] { display: none !important; }
+      /* Old browsers without CSS grid (e.g. Chrome 54): stack everything with margins. */
+      @supports not (display: grid) {
+        main > * + *, .stack > * + *, #debug > * + * { margin-top: 8px; }
+        label { display: block; }
+        label.check, label.inline { display: flex; }
+        label.check input { display: inline-block; width: 20px; margin-top: 0; }
+        .stack > label > input, .stack > label > select { display: block; width: 100%; margin-top: 3px; }
+        .dbg-row canvas { display: block; margin-bottom: 8px; }
+        .dbg-buttons button { margin: 0 6px 6px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🌱 Plant camera</h1>
+
+      <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+      <form id="setup" class="stack">
+        <p class="hint">
+          Once an hour this phone checks the leaves on the device and sends a few numbers, plus a
+          photo if ticked, for Cloudflare to read the thermometer. Photos are deleted after 24 hours.
+        </p>
+        <p id="debug-note" class="panel debug-note" hidden>
+          Debug mode requested. It unlocks only if the relay accepts your write token.
+        </p>
+        <label for="token">Write token</label>
+        <div class="token-row">
+          <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required />
+          <button id="token-show" class="small" type="button" aria-pressed="false" aria-controls="token">👁 Show</button>
+        </div>
+        <label class="inline">
+          Plant is
+          <select id="place">
+            <option value="outdoor">Outdoors (local weather)</option>
+            <option value="indoor">Indoors (no weather)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input id="auto-photo" type="checkbox" checked />
+          <span>Send a photo every hour for the thermometer (kept 24 hours)</span>
+        </label>
+        <button type="submit">Start watching</button>
+      </form>
+
+      <details id="plant-box" class="fold setup-only">
+        <summary>🌿 Your plant</summary>
+        <form id="plant-form" class="stack">
+          <label>
+            Name
+            <input id="plant-name" maxlength="30" autocomplete="off" placeholder="Cabbage & friends" />
+          </label>
+          <label>
+            Planted on
+            <input id="plant-date" type="date" placeholder="YYYY-MM-DD" />
+          </label>
+          <button id="plant-save" class="small" type="submit">Save plant</button>
+          <p id="plant-status" class="hint" aria-live="polite"></p>
+        </form>
+      </details>
+
+      <section id="running" class="stack" hidden>
+        <div class="stage" id="stage">
+          <video id="preview" playsinline muted></video>
+          <div class="frame" id="frame" hidden>
+            <span id="frame-label">4:3</span>
+            <span class="h" data-c="nw"></span><span class="h" data-c="ne"></span>
+            <span class="h" data-c="sw"></span><span class="h" data-c="se"></span>
+          </div>
+        </div>
+        <div class="ratios" id="ratios" role="group" aria-label="Frame shape">
+          <button type="button" class="rbtn on" data-r="full" aria-pressed="true">Full</button>
+          <button type="button" class="rbtn" data-r="free" aria-pressed="false">Free</button>
+          <button type="button" class="rbtn" data-r="1:1" aria-pressed="false">1:1</button>
+          <button type="button" class="rbtn" data-r="4:3" aria-pressed="false">4:3</button>
+          <button type="button" class="rbtn" data-r="3:4" aria-pressed="false">3:4</button>
+          <button type="button" class="rbtn" data-r="16:9" aria-pressed="false">16:9</button>
+          <button type="button" class="rbtn" data-r="9:16" aria-pressed="false">9:16</button>
+        </div>
+        <div class="panel" id="status" aria-live="polite">Starting…</div>
+        <div class="actions">
+          <button id="photo" type="button">📷 Send photo</button>
+          <button id="stop" class="stop" type="button">⏹ Stop</button>
+        </div>
+        <p class="hint">Tap 📷 twice to send a photo. Keep the screen on and the phone plugged in.</p>
+        <details class="fold">
+          <summary>⚙️ Flash and more</summary>
+          <label class="check">
+            <input id="use-flash" type="checkbox" />
+            <span>Use the flash for dark photos (the camera's own flash, on only while the photo is taken)</span>
+          </label>
+          <div class="actions">
+            <button id="flash-test" class="small" type="button">🔦 Test flash</button>
+            <button id="light-off" class="small" type="button">💡 Light off</button>
+          </div>
+          <p class="hint">Aim at the leaves and the thermometer. Pick a frame shape under the picture, drag the frame to move it and drag a corner to resize it. Only the area inside the frame is checked for leaf colour; photos still show the whole picture.</p>
+        </details>
+      </section>
+
+      <p class="foot">Sends anonymous diagnostics (device, browser, errors). Add <code>#nodiag</code> to turn off.</p>
+
+      <section id="debug" hidden aria-label="Debug mode">
+        <h2>Debug mode</h2>
+        <div class="dbg-row">
+          <canvas id="dbg-canvas" width="160" height="120" aria-label="What the analyser sees"></canvas>
+          <div class="legend">
+            <div><span class="swatch" style="background:#3cc85a"></span>counted as green leaf</div>
+            <div><span class="swatch" style="background:#e6a028"></span>counted as yellow/brown</div>
+            <div><span class="swatch" style="background:#555"></span>ignored (grey, white, dark)</div>
+            <div id="dbg-numbers" style="margin-top:6px;font-weight:700"></div>
+            <div class="hint">This preview stays on this device.</div>
+          </div>
+        </div>
+        <div class="dbg-buttons">
+          <button id="dbg-check" class="small" type="button">Check now (no write)</button>
+          <button id="dbg-send" class="small" type="button">Send now</button>
+          <button id="dbg-status" class="small" type="button">Relay status</button>
+          <button id="dbg-copy" class="small" type="button">Copy log</button>
+        </div>
+        <pre id="dbg-log"></pre>
+      </section>
+    </main>
+    <script src="./compat.js"></script>
+    <script src="/diag.js" data-page="phone"></script>
+    <script src="./frame.js"></script>
+    <script src="./phone.js"></script>
+  </body>
+</html>

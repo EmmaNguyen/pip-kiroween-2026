@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="'M PLUS Rounded 1c', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif">
+  <defs>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="soft4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="soft1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter>
+
+    <!-- Chip drawn like the bunny: a real chipmunk, simplified. One smooth silhouette, head turned left.
+         Origin = floor under Chip. -->
+    <path id="sil" d="M -92 -118 C -91 -108, -84 -101, -74 -98 C -76 -88, -84 -72, -82 -52 C -80 -30, -72 -10, -56 -2 C -48 0, -40 0, -34 0 L 44 0 C 70 0, 84 -18, 82 -48 C 80 -80, 60 -114, 28 -136 C 10 -150, -16 -162, -40 -160 C -62 -158, -80 -144, -88 -132 C -92 -126, -93 -122, -92 -118 Z"/>
+    <clipPath id="cSil"><use href="#sil"/></clipPath>
+    <path id="tail" d="M 66 -12 C 118 -16, 136 -88, 108 -140 C 96 -162, 66 -164, 66 -140 C 66 -120, 92 -88, 80 -50 Z"/>
+
+    <g id="chip">
+      <!-- tail behind -->
+      <use href="#tail" fill="#d9a066" stroke="#5e4030" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 100 -136 C 120 -100, 116 -46, 80 -22 C 104 -50, 108 -98, 92 -132 Z" fill="#efcfa6"/>
+      <path d="M 84 -140 C 98 -110, 100 -70, 80 -40" stroke="#a5734c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+      <!-- far ear -->
+      <ellipse cx="0" cy="-156" rx="8.5" ry="10.5" transform="rotate(18 0 -156)" fill="#cf965e" stroke="#5e4030" stroke-width="1.8"/>
+      <!-- body -->
+      <use href="#sil" fill="#e3ac72"/>
+      <g clip-path="url(#cSil)">
+        <!-- darker saddle on the back, like the bunny's patch -->
+        <path d="M -10 -158 C 42 -146, 94 -100, 92 -32 C 92 8, 58 12, 40 4 C 64 -22, 60 -74, 28 -110 C 12 -126, -2 -142, -10 -158 Z" fill="#d79a5e"/>
+        <!-- back stripes, drawn as soft patches -->
+        <path d="M 14 -140 C 52 -120, 76 -84, 78 -36 C 70 -74, 46 -108, 4 -130 Z" fill="#8f6040"/>
+        <path d="M 2 -126 C 36 -108, 58 -76, 62 -30 C 52 -70, 30 -100, -4 -118 Z" fill="#fbf2e3"/>
+        <path d="M -10 -112 C 22 -94, 42 -64, 46 -24 C 38 -58, 20 -84, -16 -102 Z" fill="#8f6040"/>
+        <!-- cream chest, chin and cheek -->
+        <path d="M -104 -104 C -84 -100, -70 -90, -66 -70 C -62 -44, -46 -14, -6 2 L -6 12 L -112 12 Z" fill="#fdf7ec"/>
+        <path d="M -95 -117 C -84 -110, -70 -110, -54 -114 C -48 -105, -58 -95, -72 -95 C -85 -95, -93 -106, -95 -117 Z" fill="#fdf7ec"/>
+        <!-- face stripes -->
+        <path d="M -86 -136 C -70 -142, -48 -147, -24 -152 C -46 -140, -68 -136, -86 -136 Z" fill="#fdf7ec"/>
+        <path d="M -84 -123 C -70 -127, -48 -131, -24 -137 C -46 -125, -68 -121, -84 -123 Z" fill="#8f6040" opacity=".85"/>
+        <!-- soft shade where the head meets the body -->
+        <path d="M -60 -94 C -38 -90, 0 -100, 26 -122" stroke="#b67f4f" stroke-width="10" fill="none" opacity=".25" filter="url(#soft4)"/>
+      </g>
+      <use href="#sil" fill="none" stroke="#5e4030" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- near ear -->
+      <ellipse cx="-24" cy="-161" rx="9.5" ry="11.5" transform="rotate(-10 -24 -161)" fill="#e3ac72" stroke="#5e4030" stroke-width="1.8"/>
+      <ellipse cx="-24.4" cy="-160" rx="5.3" ry="7.2" transform="rotate(-10 -24.4 -160)" fill="#f2bdb3"/>
+      <!-- front paw -->
+      <ellipse cx="-50" cy="-2" rx="11" ry="5.5" fill="#fdf7ec" stroke="#5e4030" stroke-width="1.8"/>
+      <!-- nose, blush and whiskers -->
+      <path d="M -95.5 -120 q 1 -4.5 5.5 -3.4 q 2.4 3 -.6 5.8 q -3.4 1.2 -4.9 -2.4 Z" fill="#ec9ea6" stroke="#5e4030" stroke-width="1.1" stroke-linejoin="round"/>
+      <ellipse cx="-70" cy="-110" rx="8" ry="4.2" fill="#f3a9a1" opacity=".5" filter="url(#soft1)"/>
+      <g stroke="#5e4030" stroke-width=".9" stroke-linecap="round" fill="none" opacity=".75">
+        <path d="M -84 -112 Q -104 -116 -124 -120"/><path d="M -84 -109 Q -104 -108 -122 -104"/><path d="M -82 -106 Q -98 -100 -114 -90"/>
+      </g>
+    </g>
+    <g id="eyeOpen"><ellipse cx="-62" cy="-128" rx="6" ry="7.2" fill="#26170d"/><circle cx="-60.2" cy="-130.8" r="2.1" fill="#fff"/></g>
+    <path id="eyeShut" d="M -68 -127 q 6 4 12 0" stroke="#26170d" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+    <g id="nibble" transform="translate(0 -6)">
+      <ellipse cx="-90" cy="-94" rx="7" ry="5.5" fill="#fdf7ec" stroke="#5e4030" stroke-width="1.7"/>
+      <path d="M -104 -104 C -106 -114, -90 -116, -89 -105 C -89 -96, -97 -91, -97 -91 C -97 -91, -104 -95, -104 -104 Z" fill="#c9844a" stroke="#5e4030" stroke-width="1.7"/>
+      <path d="M -106 -106 C -106 -116, -86 -117, -87 -107 C -93 -109, -100 -109, -106 -106 Z" fill="#7d5233" stroke="#5e4030" stroke-width="1.7" stroke-linejoin="round"/>
+      <ellipse cx="-78" cy="-92" rx="7" ry="5.5" fill="#fdf7ec" stroke="#5e4030" stroke-width="1.7"/>
+    </g>
+  </defs>
+
+  <rect width="1000" height="700" fill="#f2e9df"/>
+
+  <!-- ================= scene, laid out like the reference ================= -->
+  <clipPath id="sceneClip"><rect x="20" y="20" width="960" height="500" rx="20"/></clipPath>
+  <g clip-path="url(#sceneClip)">
+    <!-- wall -->
+    <rect x="20" y="20" width="960" height="500" fill="#f6ebe6"/>
+    <path d="M 20 150 L 980 140" stroke="#ecdcd4" stroke-width="1.6"/>
+    <!-- round window (top right), like the reference -->
+    <circle cx="872" cy="96" r="104" fill="#e7e7ea" stroke="#5e4030" stroke-width="1.8"/>
+    <circle cx="872" cy="96" r="82" fill="#a8b8ca" stroke="#5e4030" stroke-width="1.8"/>
+    <path d="M 808 78 A 68 68 0 0 1 904 34" stroke="#d4dfe9" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
+    <!-- pale chipmunk sticker on the wall, like the bunny sticker -->
+    <g transform="translate(300 112) scale(.42) rotate(-4)" opacity=".8">
+      <use href="#tail" fill="#efc7bb"/><use href="#sil" fill="#f3d0c6"/>
+      <path d="M -104 -104 C -84 -100, -70 -90, -66 -70 C -62 -44, -46 -14, -6 2 L -6 12 L -112 12 Z" fill="#fae6df" clip-path="url(#cSil)"/>
+      <ellipse cx="-24" cy="-161" rx="9.5" ry="11.5" fill="#f3d0c6"/>
+    </g>
+    <g fill="none" stroke="#eed9cf" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M 520 60 l 4 9 l 10 1 l -7 7 l 2 10 l -9 -5 l -9 5 l 2 -10 l -7 -7 l 10 -1 z"/>
+      <path d="M 600 104 l 3 6 l 7 1 l -5 5 l 1 7 l -6 -3 l -6 3 l 1 -7 l -5 -5 l 7 -1 z"/>
+    </g>
+
+    <!-- cardboard box seen from above -->
+    <g stroke="#7d593b" stroke-width="1.8" stroke-linejoin="round">
+      <polygon points="20,232 98,186 126,326 20,430" fill="#d0aa7d"/>
+      <polygon points="98,186 980,172 980,314 126,326" fill="#d9b688"/>
+      <polygon points="126,326 980,314 980,520 20,520 20,430" fill="#e1c396"/>
+      <polygon points="90,178 980,164 980,176 100,190" fill="#ecd3a9"/>
+    </g>
+    <path d="M 118 256 L 980 246" stroke="#e6cca2" stroke-width="12" opacity=".7"/>
+    <path d="M 40 418 L 980 400" stroke="#ebd3ac" stroke-width="18" opacity=".6"/>
+    <g stroke="#c9a273" stroke-width="1.6" opacity=".5" fill="none"><path d="M 30 268 L 104 220"/><path d="M 26 352 L 114 284"/></g>
+
+    <!-- shadows fall to the lower left, as in the reference -->
+    <ellipse cx="596" cy="452" rx="132" ry="18" fill="#6c4a2c" opacity=".22" filter="url(#soft)"/>
+    <ellipse cx="300" cy="420" rx="34" ry="8" fill="#6c4a2c" opacity=".2" filter="url(#soft)"/>
+    <ellipse cx="410" cy="480" rx="30" ry="7" fill="#6c4a2c" opacity=".2" filter="url(#soft)"/>
+
+    <!-- little pink acorn toys on the floor, like the pink bunny toys -->
+    <g stroke="#7d5a4a" stroke-width="1.6" stroke-linejoin="round">
+      <g transform="translate(306 408) rotate(-14)">
+        <path d="M -17 -4 C -18 -22, 18 -22, 17 -4 C 17 12, 0 22, 0 22 C 0 22, -17 12, -17 -4 Z" fill="#f0c6c0"/>
+        <path d="M -20 -6 C -20 -26, 20 -26, 20 -6 C 8 -9, -8 -9, -20 -6 Z" fill="#dca39b"/>
+        <path d="M 0 -22 l 2 -7" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(414 470) rotate(28)">
+        <path d="M -14 -3 C -15 -18, 15 -18, 14 -3 C 14 10, 0 18, 0 18 C 0 18, -14 10, -14 -3 Z" fill="#f0c6c0"/>
+        <path d="M -17 -5 C -17 -22, 17 -22, 17 -5 C 7 -8, -7 -8, -17 -5 Z" fill="#dca39b"/>
+      </g>
+    </g>
+
+    <!-- plant jar in the back corner -->
+    <g>
+      <path d="M 178 322 L 220 322 L 222 364 Q 222 370 216 370 L 182 370 Q 176 370 176 364 Z" fill="#eef6f6" fill-opacity=".8" stroke="#5e4030" stroke-width="1.8"/>
+      <path d="M 183 330 L 183 362" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <rect x="176" y="316" width="46" height="8" rx="3" fill="#cfab72" stroke="#5e4030" stroke-width="1.6"/>
+      <g fill="#dd9b62" stroke="#5e4030" stroke-width="1.1"><circle cx="187" cy="361" r="5"/><circle cx="199" cy="363" r="5"/><circle cx="211" cy="361" r="5"/><circle cx="193" cy="354" r="4.5"/><circle cx="205" cy="354" r="4.5"/></g>
+      <path d="M 199 352 Q 198 340 200 332" stroke="#6aa344" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M 200 334 q -12 -8 -16 2 q 8 4 16 -2 z" fill="#aed97e" stroke="#557f34" stroke-width="1.4"/>
+      <path d="M 200 334 q 12 -8 16 2 q -8 4 -16 -2 z" fill="#aed97e" stroke="#557f34" stroke-width="1.4"/>
+    </g>
+
+    <!-- Chip -->
+    <g transform="translate(646 448) scale(1.6)"><use href="#chip"/><use href="#eyeOpen"/></g>
+  </g>
+  <rect x="20" y="20" width="960" height="500" rx="20" fill="none" stroke="#5e4030" stroke-width="2.6"/>
+
+  <!-- ================= caption + poses ================= -->
+  <text x="30" y="568" font-size="23" font-weight="800" fill="#5a3a24">Chip &#183; drawn like the bunny</text>
+  <g font-size="13" font-weight="600" fill="#5a3a24">
+    <text x="30" y="598">&#8226; Real chipmunk shape, simplified: small head, round body</text>
+    <text x="30" y="622">&#8226; Organic colour patches, stripes kept soft and short</text>
+    <text x="30" y="646">&#8226; Thin brown line, small glossy eye, long whiskers</text>
+    <text x="30" y="670">&#8226; Flat colour; one soft shadow falling to the left</text>
+  </g>
+
+  <g font-size="13.5" font-weight="800" fill="#5a3a24" text-anchor="middle">
+    <rect x="480" y="542" width="160" height="140" rx="14" fill="#fcf7f0" stroke="#5e4030" stroke-width="2"/>
+    <ellipse cx="552" cy="650" rx="52" ry="6" fill="#6c4a2c" opacity=".2" filter="url(#soft4)"/>
+    <g transform="translate(560 650) scale(.52)"><use href="#chip"/><use href="#eyeOpen"/></g>
+    <text x="560" y="674">Curious</text>
+
+    <rect x="650" y="542" width="160" height="140" rx="14" fill="#fcf7f0" stroke="#5e4030" stroke-width="2"/>
+    <ellipse cx="722" cy="650" rx="52" ry="6" fill="#6c4a2c" opacity=".2" filter="url(#soft4)"/>
+    <g transform="translate(734 650) scale(.52)"><use href="#chip"/><use href="#eyeShut"/><use href="#nibble"/></g>
+    <text x="730" y="674">Snack</text>
+
+    <rect x="820" y="542" width="160" height="140" rx="14" fill="#fcf7f0" stroke="#5e4030" stroke-width="2"/>
+    <ellipse cx="892" cy="650" rx="52" ry="6" fill="#6c4a2c" opacity=".2" filter="url(#soft4)"/>
+    <g transform="translate(900 650) scale(.52)"><use href="#chip"/><use href="#eyeShut"/></g>
+    <g fill="#a3876a" font-size="11"><text x="934" y="580">z</text><text x="946" y="566" font-size="14">z</text></g>
+    <text x="900" y="674">Dozing</text>
+  </g>
+</svg>

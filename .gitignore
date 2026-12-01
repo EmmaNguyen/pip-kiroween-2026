@@ -1,0 +1,18 @@
+.pio/
+.vscode/
+include/config.h
+
+# Secrets and private data (also listed in relay/.gitignore)
+relay/.tokens
+relay/.dev.vars
+relay/.photos/
+relay/.wrangler/
+
+# Build output and dependencies
+node_modules/
+dashboard/dist/
+.DS_Store
+
+# Kept locally, not needed in the repo
+demo/archive/
+demo/source/music.wav
