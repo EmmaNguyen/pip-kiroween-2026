@@ -16,3 +16,11 @@ dashboard/dist/
 # Kept locally, not needed in the repo
 demo/archive/
 demo/source/music.wav
+
+# Local only: submission drafts, design history and unused template files
+devpost/
+docs/mocks/
+docs/screenshots/
+dashboard/README.md
+dashboard/public/favicon.svg
+dashboard/public/icons.svg

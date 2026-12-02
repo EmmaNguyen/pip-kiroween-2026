@@ -5,17 +5,16 @@
 **An old Android phone watches a seedling, and Pip the squirrel tells you how it's doing.**
 
 [![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-7b3fe4)](https://kiroween.devpost.com/)
-[![Category: Frankenstein](https://img.shields.io/badge/category-Frankenstein-2e7d32)](devpost/SUBMISSION.md)
+[![Category: Frankenstein](https://img.shields.io/badge/category-Frankenstein-2e7d32)](https://kiroween.devpost.com/)
 [![Built with Kiro](https://img.shields.io/badge/built%20with-Kiro-ff9900)](.kiro/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)](relay/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [**Live site**](https://plant.kiro-plants.workers.dev) ·
 [**Dashboard**](https://plant.kiro-plants.workers.dev/dashboard) ·
-[**30 s demo video**](https://plant.kiro-plants.workers.dev/#demo) ·
-[**Devpost write-up**](devpost/SUBMISSION.md)
+[**30 s demo video**](https://plant.kiro-plants.workers.dev/#demo)
 
-<img src="devpost/screenshots/2-dashboard.png" alt="Harvest dashboard: Pip the squirrel in a tree house, the seedling in a jar, warmth and air gauges and a growth timeline" width="860">
+<img src="docs/dashboard.png" alt="Harvest dashboard: Pip the squirrel in a tree house, the seedling in a jar, warmth and air gauges and a growth timeline" width="860">
 
 </div>
 
@@ -85,7 +84,7 @@ The whole project was built in conversation with [Kiro](https://kiro.dev):
 - **Steering.** `.kiro/steering/project.md` gives Kiro the layout, the deploy command and the
   project rules (Chrome 54 compatibility, files that must never be committed, photo privacy).
 - **Mock first.** Every visual change started as a mock that was approved before any code
-  changed. The mocks are in `docs/mocks/`.
+  changed.
 - **Debugging a real device.** The anonymous diagnostics pipeline (`/api/diag`, D1,
   `npm run diag`) let Kiro see exactly which step failed on the Android 6 phone.
 
@@ -222,10 +221,8 @@ demo/
   pip-demo.mp4             The 30-second demo video (1080p)
   source/                  Video source: timeline.html, render.mjs, music.py, assets/
 docs/
-  mocks/                   Design mocks (HTML and SVG)
+  dashboard.png            Screenshot used in this README
   qr/                      QR codes for the dashboard and camera page
-  screenshots/             Camera page screenshots
-devpost/                   Kiroween 2026 submission: write-up, checklist, screenshots
 src/, include/, platformio.ini   Optional ESP32 firmware
 ```
 
