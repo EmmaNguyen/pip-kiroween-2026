@@ -138,66 +138,120 @@ footer{text-align:center;color:#d8bf94;font-size:13px;font-weight:700;padding-bo
 }
 @media(prefers-reduced-motion:reduce){.fx *,.bunting,.say,.kw i,.mini .dot{animation:none!important}}
 
-/* ---- How it works: three cute steps joined by a vine ---- */
-.hw{margin-bottom:18px}
-.hflow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1fr);align-items:center}
-.hs{position:relative;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 16px;border-radius:20px;
- background:linear-gradient(#fff8e6,#fcebc4);border:3px solid var(--wood-dd);box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 #ecd3a0,0 5px 0 var(--wood-dd),0 12px 22px #0005;
- transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-.hs:hover{transform:translateY(-4px) rotate(-1deg)}
-.hn{position:absolute;top:-13px;left:-11px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--ink);
- background:radial-gradient(circle at 35% 30%,#fff3a8,#ffd54a 55%,#e9a92a);border:2.5px solid var(--wood-dd);box-shadow:inset 0 -2px 0 #c98a1c,0 3px 0 var(--wood-dd)}
-.hic{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;border:3px solid var(--wood-dd);box-shadow:inset 0 -5px 0 #0002,inset 0 3px 0 #fff8}
-.hic span{display:inline-block;animation:hbob 2.6s ease-in-out infinite}
-.c1 .hic{background:radial-gradient(circle at 40% 30%,#f1e8ff,#cdb6ff)}
-.c2 .hic{background:radial-gradient(circle at 40% 30%,#e8f7ff,#a9dcff)}.c2 .hic span{animation-delay:-.9s}
-.c3 .hic{background:radial-gradient(circle at 40% 30%,#ffeedd,#ffc28a)}.c3 .hic span{animation-delay:-1.8s}
-.ht{min-width:0}
-.ht b{display:block;font-size:19px;font-weight:800;line-height:1.2}
-.ht small{display:block;margin-top:2px;font-size:13.5px;font-weight:700;color:var(--ink2);line-height:1.3}
-.hl{position:relative;height:30px}
-.hl i{position:absolute;left:6px;right:6px;top:50%;height:0;border-top:4px dotted #9ad66b;filter:drop-shadow(0 2px 0 var(--wood-dd))}
-.hl em{position:absolute;left:50%;top:50%;font-style:normal;font-size:20px;transform:translate(-50%,-60%);animation:hsway 3s ease-in-out infinite;filter:drop-shadow(0 2px 0 #0006)}
-@keyframes hbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes hsway{0%,100%{transform:translate(-50%,-60%) rotate(-12deg)}50%{transform:translate(-50%,-60%) rotate(12deg)}}
-@media(max-width:900px){.hflow{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)}.hs{flex-direction:column;text-align:center;gap:8px;padding:16px 10px 14px}.hl em{display:none}}
-@media(max-width:640px){
- .hflow{grid-template-columns:minmax(0,1fr)}
- .hs{flex-direction:row;text-align:left;gap:12px;padding:10px 14px 10px 12px;border-radius:16px}
- .hic{width:50px;height:50px;font-size:25px}
- .ht b{font-size:17px}.ht small{font-size:13px}
- .hl{height:26px}
- .hl i{left:50%;right:auto;top:2px;bottom:2px;height:auto;border-top:0;border-left:4px dotted #9ad66b;margin-left:-2px}
- .hl em{display:block;font-size:16px;transform:translate(-10%,-50%)}
- @keyframes hsway{0%,100%{transform:translate(-10%,-50%) rotate(-12deg)}50%{transform:translate(-10%,-50%) rotate(12deg)}}
-}
-@media(prefers-reduced-motion:reduce){.hic span,.hl em{animation:none}.hs{transition:none}}
 
-/* ---- demo video ---- */
-.demo h2{display:flex;align-items:center;justify-content:center;gap:10px}
-.dlen{font-size:14px;padding:3px 11px 4px;border-radius:99px;color:#fff;text-shadow:none;background:linear-gradient(135deg,#a77bff,#8b5cf6 50%,#5b2bb5);border:2.5px solid #2a1150;box-shadow:0 3px 0 #2a1150}
-.dframe{max-width:860px;margin:0 auto}
-.dvid{border-radius:8px;overflow:hidden;background:#1a0e06;box-shadow:0 0 0 2px var(--wood-dd)}
-.dvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1a0e06}
+/* ---- One screen: no scrolling on phone or laptop ---- */
+html,body{height:100%}
+.wrap{min-height:100vh;max-width:1280px;gap:14px;padding:14px 20px 10px}
+.top{height:48px;flex:none}
+.hero{flex:1;grid-template-columns:minmax(540px,.9fr) minmax(0,1.1fr);gap:36px;margin:0;align-content:center}
+.hpic{width:100%;margin:0 auto}
+.hero h1{font-size:46px}
+.steps{list-style:none;margin:0 0 18px;padding:0;display:flex;align-items:center;gap:6px}
+.steps li.st{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:14px;background:linear-gradient(#fff8e6,#fcebc4);border:2.5px solid var(--wood-dd);box-shadow:inset 0 2px 0 #fff,0 3px 0 var(--wood-dd)}
+.steps .ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:2px solid var(--wood-dd)}
+.steps .c1 .ic{background:#dccbff}.steps .c2 .ic{background:#bfe4ff}.steps .c3 .ic{background:#ffd3a8}
+.steps .ic span{display:inline-block;animation:hbob 2.6s ease-in-out infinite}
+.steps .c2 .ic span{animation-delay:-.9s}.steps .c3 .ic span{animation-delay:-1.8s}
+.steps b{display:block;font-size:14px;font-weight:800;line-height:1.15}
+.steps small{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.2}
+.steps .ar{flex:none;color:#9ad66b;font-weight:800;font-size:18px;text-shadow:0 2px 0 var(--wood-dd)}
+.btns{flex-wrap:nowrap}
+.btn{white-space:nowrap;padding:11px 18px}
+.steps{align-items:stretch}.steps .ar{align-self:center}
+.btn .sm{display:none}
+button.btn{cursor:pointer}
+footer{flex:none;padding:0;font-size:12px}
+html.fit,html.fit body{overflow:hidden}
+@keyframes hbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* video popup */
+.vmod{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#120a04d9}
+.vmod[hidden]{display:none}
+.vbox{width:min(900px,100%,calc((100dvh - 60px) * 1.78))}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:7px;background:#1a0e06}
+.vx{position:absolute;top:-14px;right:-14px;z-index:2;width:36px;height:36px;border-radius:50%;font:800 22px/1 var(--font);color:var(--ink);background:#fff6dd;border:2.5px solid var(--wood-dd);box-shadow:0 3px 0 var(--wood-dd);cursor:pointer}
+@media(max-width:900px) and (max-aspect-ratio:5/4),(max-aspect-ratio:4/5){
+ .hero{grid-template-columns:minmax(0,1fr);gap:12px;align-content:center;justify-items:stretch}
+ .htxt{display:contents}
+ .kw{order:1;justify-self:start;margin:0}.hero h1{order:2;margin:0}.hero p.lead{order:3;margin:0}.mini{order:4;margin:0}
+ .hpic{order:5}
+ .steps{order:6;margin:0}.btns{order:7}
+}
+@media(max-width:640px){
+ .wrap{gap:10px;padding:10px 12px 8px}
+ .top{height:42px}.top b{font-size:17px}
+ .hero{gap:9px}
+ .hero h1{font-size:25px;line-height:1.12}.hero p.lead{font-size:14px}
+ .kw{font-size:12px;padding:3px 10px 4px}
+ .pill{font-size:13.5px;padding:3px 9px 4px}.mini .when{font-size:12px}
+ .steps{gap:3px}.steps li.st{flex-direction:column;text-align:center;gap:3px;padding:6px 4px;border-radius:12px}
+ .steps .ic{width:28px;height:28px;font-size:15px}.steps b{font-size:12.5px}.steps small{font-size:10.5px}.steps .ar{font-size:14px}
+ .btn,.btn.src{flex:1 1 0;font-size:14px;padding:9px 6px}
+ .steps small{font-size:10px}
+ .btn .lg{display:none}.btn .sm{display:inline}
+ .say{font-size:11px;padding:3px 8px 4px;max-width:none;white-space:nowrap;left:auto;right:3%;bottom:4%}.say b{font-size:9.5px}
+ .say:after{right:auto;left:-12px;border:6px solid transparent;border-right:10px solid var(--wood-dd);border-left:0;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){.steps .ic span{animation:none}}
+/* wide but short (a phone held sideways): keep text and picture side by side */
+@media(max-width:900px) and (min-aspect-ratio:5/4){.hero{grid-template-columns:minmax(540px,.9fr) minmax(0,1.1fr);gap:36px}.hero h1{font-size:46px}}
+
+/* ---- left column polish ---- */
+.h-ph{color:#ffd54a}.h-sd{color:#a6e46f}
+.live{display:inline-flex;align-items:stretch;margin-bottom:14px;border-radius:16px;background:linear-gradient(#fff8e6,#fcebc4);border:2.5px solid var(--wood-dd);box-shadow:inset 0 2px 0 #fff,0 3px 0 var(--wood-dd)}
+.live>span{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px}
+.live>span+span{border-left:2px dashed #d9b77e}
+.live small{display:block;font-size:11px;font-weight:800;color:var(--ink2);line-height:1.1;text-transform:uppercase;letter-spacing:.04em}
+.live b{display:block;font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap}
+.ri{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;border:2px solid var(--wood-dd)}
+.ri.warm{background:#ffd3c4}.ri.air{background:#cfe9ff}
+.live .lv b{font-size:14px}
+.live .dot{flex:none;width:10px;height:10px;margin:0 2px 0 4px;border-radius:50%;background:#4cc23a;box-shadow:0 0 0 3px #4cc23a44;animation:pulse 2s ease-in-out infinite}
+.live.off .dot{background:#c9a27a;box-shadow:0 0 0 3px #c9a27a44;animation:none}
+.steps li.st{position:relative}
+.steps .ic{position:relative}
+.steps .ic em{position:absolute;top:-7px;left:-7px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800;color:var(--ink);background:#ffd54a;border:2px solid var(--wood-dd)}
+.steps .ar{width:18px;display:flex;align-items:center}
+.steps .ar i{display:block;width:100%;border-top:3px dotted #9ad66b;filter:drop-shadow(0 1.5px 0 var(--wood-dd))}
+.steps small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{height:46px}
+.pl{flex:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#a77bff,#8b5cf6 55%,#5b2bb5);border:2px solid #2a1150;position:relative}
+.pl:after{content:"";position:absolute;left:6px;top:4px;border:4.5px solid transparent;border-left:7px solid #fff;border-right:0}
+#play:hover .pl{transform:scale(1.1)}
+.btn{transition:transform .12s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #fff3,0 1px 0 var(--wood-dd)}
+@media(max-width:900px) and (max-aspect-ratio:5/4),(max-aspect-ratio:4/5){.live{order:4;justify-self:start;margin:0}}
+@media(max-width:640px){
+ .live>span{padding:5px 9px 5px 7px;gap:6px}.live small{font-size:9.5px}.live b{font-size:14px}.live .lv b{font-size:12px}
+ .ri{width:24px;height:24px;font-size:12px}
+ .steps .ar{width:8px}.steps .ar i{border-top-width:2.5px}
+ .steps .ic em{width:14px;height:14px;font-size:8.5px;top:-5px;left:-6px}
+ .btn{height:40px}
+}
+@media(prefers-reduced-motion:reduce){.live .dot{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="top wood"><b class="ol">&#128063;&#65039; Pip&rsquo;s Tree House</b>
- <nav><a class="ol" href="#how">How it works</a><a class="ol" href="#demo">Demo</a></nav></header>
+<header class="top wood"><b class="ol">&#128063;&#65039; Pip&rsquo;s Tree House</b></header>
 
 <section class="hero">
  <div class="htxt">
   <span class="kw">&#127875; Kiroween project <i>&#128123;</i></span>
-  <h1 class="ol">An old phone grows a&nbsp;seedling</h1>
+  <h1 class="ol">An <span class="h-ph">old phone</span> grows a&nbsp;<span class="h-sd">seedling</span></h1>
   <p class="lead">Pip the squirrel tells you how it&rsquo;s doing.</p>
-  <div class="mini" aria-live="polite">
-   <span class="pill"><i>&#127777;&#65039;</i><b id="warm">&mdash;</b></span>
-   <span class="pill"><i>&#128167;</i><b id="air">&mdash;</b></span>
-   <span class="when"><span class="dot"></span><span id="when">Live from the plant</span></span>
+  <div class="live" id="live" aria-live="polite">
+   <span class="rd"><i class="ri warm">&#127777;&#65039;</i><span><small>Warmth</small><b id="warm">&mdash;</b></span></span>
+   <span class="rd"><i class="ri air">&#128167;</i><span><small>Air</small><b id="air">&mdash;</b></span></span>
+   <span class="lv"><span class="dot"></span><span><small id="lvk">Live</small><b id="when">from the plant</b></span></span>
   </div>
-  <div class="btns"><a class="btn" href="/dashboard">&#127793; See it live</a><a class="btn alt" href="#how">How it works</a><a class="btn alt src" href="https://github.com/EmmaNguyen/pip-kiroween-2026" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> Source code</a></div>
+  <ol class="steps" aria-label="How it works">
+   <li class="st c1"><span class="ic"><em>1</em><span>&#128241;</span></span><span><b>Old phone</b><small>snaps every hour</small></span></li>
+   <li class="ar" aria-hidden="true"><i></i></li>
+   <li class="st c2"><span class="ic"><em>2</em><span>&#10024;</span></span><span><b>AI</b><small>reads the temp</small></span></li>
+   <li class="ar" aria-hidden="true"><i></i></li>
+   <li class="st c3"><span class="ic"><em>3</em><span>&#128063;&#65039;</span></span><span><b>Pip</b><small>says how Ca is</small></span></li>
+  </ol>
+  <div class="btns"><a class="btn" href="/dashboard">&#127793; <span class="lg">See it live</span><span class="sm">Live</span></a><button class="btn alt" type="button" id="play"><span class="pl" aria-hidden="true"></span> <span class="lg">Watch demo</span><span class="sm">Demo</span></button><a class="btn alt src" href="https://github.com/EmmaNguyen/pip-kiroween-2026" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> <span class="lg">Source code</span><span class="sm">Code</span></a></div>
  </div>
  <div class="hpic">
   <div class="frame"><div class="scene" id="scene">
@@ -216,40 +270,13 @@ footer{text-align:center;color:#d8bf94;font-size:13px;font-weight:700;padding-bo
  </div>
 </section>
 
-<section id="how">
- <h2 class="ol hw">How it works</h2>
- <ol class="hflow">
-  <li class="hs c1"><span class="hn">1</span><div class="hic"><span>&#128241;</span></div><div class="ht"><b>Old phone</b><small>Snaps a photo every hour</small></div></li>
-  <li class="hl" aria-hidden="true"><i></i><em>&#127807;</em></li>
-  <li class="hs c2"><span class="hn">2</span><div class="hic"><span>&#10024;</span></div><div class="ht"><b>AI</b><small>Reads the thermometer</small></div></li>
-  <li class="hl" aria-hidden="true"><i></i><em>&#127807;</em></li>
-  <li class="hs c3"><span class="hn">3</span><div class="hic"><span>&#128063;&#65039;</span></div><div class="ht"><b>Pip</b><small>Tells you if Ca is happy</small></div></li>
- </ol>
-</section>
-
-<section id="demo" class="demo">
- <h2 class="ol">Watch the demo <span class="dlen">30 s</span></h2>
- <div class="frame dframe"><div class="dvid">
-  <video controls playsinline preload="none" poster="/about/demo-poster.jpg" width="1280" height="720">
-   <source src="/about/demo.mp4" type="video/mp4">
-   <a href="/about/demo.mp4">Download the demo video</a>
-  </video>
- </div></div>
-</section>
-
-<section class="feat">
- <div class="frame"><div class="pa"><h3><span>&#128269;</span>No sensor wiring</h3></div></div>
- <div class="frame"><div class="pa"><h3><span>&#127793;</span>Counts sprouts</h3></div></div>
- <div class="frame"><div class="pa"><h3><span>&#128267;</span>Runs on a 2016 phone</h3></div></div>
- <div class="frame"><div class="pa"><h3><span>&#128274;</span>Photos stay private</h3></div></div>
-</section>
-
-<section class="cta">
- <div class="btns"><a class="btn" href="/dashboard">&#127793; See it live</a><a class="btn alt" href="#demo">&#9654;&#65039; Watch the demo</a><a class="btn alt src" href="https://github.com/EmmaNguyen/pip-kiroween-2026" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> Source code</a></div>
-</section>
-
 <footer>Made by Emma &middot; Kiroween 2026</footer>
 </div>
+
+<div class="vmod" id="vmod" hidden><div class="frame vbox" role="dialog" aria-modal="true" aria-label="Demo video, 30 seconds">
+ <button class="vx" type="button" id="vx" aria-label="Close">&times;</button>
+ <video id="vid" controls playsinline preload="none" poster="/about/demo-poster.jpg" width="1280" height="720"><source src="/about/demo.mp4" type="video/mp4"></video>
+</div></div>
 
 <script>
 (function () {
@@ -268,10 +295,49 @@ footer{text-align:center;color:#d8bf94;font-size:13px;font-weight:700;padding-bo
       if (j.reading) {
         show(warm, Math.round(j.reading.temp_c * 10) / 10 + " \u00B0C");
         show(air, Math.round(j.reading.humidity_rh) + " %");
-        show(when, "Updated " + ago(j.now - j.reading.t));
+        show(when, ago(j.now - j.reading.t)); show(document.getElementById("lvk"), "Updated");
       }
     })
-    .catch(function () { show(when, "Offline right now"); });
+    .catch(function () { document.getElementById("live").classList.add("off"); show(document.getElementById("lvk"), "Camera"); show(when, "offline"); });
+})();
+</script>
+<script>
+(function () {
+  var m = document.getElementById("vmod"), v = document.getElementById("vid");
+  function open() { m.hidden = false; try { v.play(); } catch (e) {} }
+  function close() { v.pause(); m.hidden = true; }
+  document.getElementById("play").addEventListener("click", open);
+  document.getElementById("vx").addEventListener("click", close);
+  m.addEventListener("click", function (e) { if (e.target === m) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
+})();
+</script>
+<script>
+// Fit the whole page to one screen: zoom the layout up or down until it just fits the height.
+(function () {
+  var wrap = document.querySelector(".wrap"), root = document.documentElement;
+  if (!("zoom" in wrap.style)) return;
+  function fits(z) {
+    wrap.style.zoom = z;
+    wrap.style.minHeight = "0";
+    return wrap.getBoundingClientRect().height <= innerHeight + 0.5;
+  }
+  function fit() {
+    var phone = innerWidth <= 640, lo = 0.45,
+        stacked = matchMedia("(max-width:900px) and (max-aspect-ratio:5/4),(max-aspect-ratio:4/5)").matches,
+        // side-by-side layout: grow with the width only, so the picture keeps its share
+        hi = phone ? 1.15 : stacked ? 1.4 : Math.max(1, innerWidth / 1240);
+    if (fits(hi)) lo = hi;
+    else for (var k = 0; k < 14; k++) { var m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+    var ok = fits(lo);  // false only on very short screens (a phone held sideways): then it scrolls
+    wrap.style.minHeight = Math.floor(innerHeight / lo - 1) + "px";
+    root.classList.toggle("fit", ok);
+  }
+  var t; function soon() { clearTimeout(t); t = setTimeout(fit, 60); }
+  addEventListener("resize", soon); addEventListener("orientationchange", soon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var img = document.querySelector(".scene img"); if (img && !img.complete) img.addEventListener("load", fit);
+  fit();
 })();
 </script>
 </body>
