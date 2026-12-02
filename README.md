@@ -1,13 +1,95 @@
-# Plant Monitor
+<div align="center">
 
-A small, privacy-minded system for watching seedlings grow. An old phone sits next to the plant
-and acts as the sensor: it checks leaf colour on the device and takes an occasional photo of a
-thermometer. A Cloudflare Worker stores the readings and reads the thermometer with an AI vision
-model, and a cute game-style web dashboard shows the plant's growth stage and whether warmth and
-air humidity are right for that stage.
+# 🐿️ Pip's Tree House
 
-Built for a hydroponic setup (LECA clay pebbles and water, no soil), and tested with an Android 6
-phone running Chrome 54–60.
+**An old Android phone watches a seedling, and Pip the squirrel tells you how it's doing.**
+
+[![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-7b3fe4)](https://kiroween.devpost.com/)
+[![Category: Frankenstein](https://img.shields.io/badge/category-Frankenstein-2e7d32)](devpost/SUBMISSION.md)
+[![Built with Kiro](https://img.shields.io/badge/built%20with-Kiro-ff9900)](.kiro/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)](relay/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[**Live site**](https://plant.kiro-plants.workers.dev) ·
+[**Dashboard**](https://plant.kiro-plants.workers.dev/dashboard) ·
+[**30 s demo video**](https://plant.kiro-plants.workers.dev/#demo) ·
+[**Devpost write-up**](devpost/SUBMISSION.md)
+
+<img src="devpost/screenshots/2-dashboard.png" alt="Harvest dashboard: Pip the squirrel in a tree house, the seedling in a jar, warmth and air gauges and a growth timeline" width="860">
+
+</div>
+
+## Overview
+
+A 2015 Android phone running Chrome 60 sits next to a seedling growing in clay pebbles and water.
+Once an hour it checks leaf colour on the device and photographs an LCD thermometer. A Cloudflare
+Worker reads the thermometer with a vision model, stores the numbers, and serves a farm-game
+dashboard that judges warmth and humidity against what the plant's current growth stage needs.
+
+No extra hardware, no server to keep running, and it fits in Cloudflare's free tier.
+
+### Why Frankenstein
+
+The project stitches together parts that were never meant to meet:
+
+| Part | Role |
+|---|---|
+| Android 6 phone, Chrome 54–60 | Camera and leaf-colour sensor. Scripts are compiled down to Chrome 54. |
+| Workers AI (Mistral Small 3.1 vision) | Reads temperature and humidity off a photo of a cheap LCD thermometer. |
+| Cloudflare Worker, KV, D1, Durable Objects | API, storage, diagnostics and exact per-IP rate limits. |
+| Farm-game UI | Pip, hearts, growth stages and care tips instead of charts. |
+| ESP32 + DHT22 (optional) | The original sensor build, kept as firmware in `src/`. |
+
+## Highlights
+
+- **Privacy by design.** Leaf colour is measured on the phone and only a few numbers are sent.
+  Photos are kept 24 hours behind a read token and never appear on a public page.
+- **Hardened API.** HTTPS only with HSTS, separate read and write tokens compared in constant time,
+  per-IP limits checked before the token, whitelisted and range-checked fields, capped body sizes.
+- **AI output is treated as untrusted.** The model's answer is only accepted as two numbers inside
+  plausible ranges, so text in a photo can't change anything else.
+- **Built for an unattended old phone.** Keep-awake, self-recovery after idling, and anonymous
+  diagnostics so failures on the real device can be debugged remotely (`npm run diag`).
+- **Stage-aware advice.** Ideal ranges change from Seed to Grown, so "25 °C" can be ideal on day 2
+  and "a bit warm" on day 11.
+- **Original demo assets.** The demo video is an HTML timeline rendered frame by frame with
+  headless Chrome, with chiptune music generated in Python (`demo/source/`).
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Camera page | Vanilla JavaScript, `getUserMedia`, `ImageCapture`, compiled to Chrome 54 with esbuild and checked with acorn |
+| Backend | Cloudflare Workers, Workers AI, KV, D1, Durable Objects, Rate Limiting, Cron Triggers |
+| Dashboards | HTML/CSS/JS (Harvest dashboard, landing page), React 19 + TypeScript + Vite (welcome page) |
+| Demo video | HTML/CSS animation, Chrome DevTools Protocol, ffmpeg, Python audio synthesis |
+| Firmware (optional) | ESP32, PlatformIO, Arduino framework, DHT22 |
+
+## Quick start
+
+```bash
+git clone https://github.com/EmmaNguyen/pip-kiroween-2026.git && cd pip-kiroween-2026
+cd dashboard && npm install && npm run build          # pages, plus phone scripts for old browsers
+cd ../relay && npm install && npx wrangler login
+npx wrangler secret put WRITE_TOKEN && npx wrangler secret put READ_TOKEN
+npx wrangler deploy
+```
+
+Create the KV namespace and D1 database first; see [Setup and deployment](#setup-and-deployment).
+Then open `https://<your-address>/c` on the phone and `https://<your-address>/dashboard` anywhere.
+
+## Built with Kiro
+
+The whole project was built in conversation with [Kiro](https://kiro.dev):
+
+- **Steering.** `.kiro/steering/project.md` gives Kiro the layout, the deploy command and the
+  project rules (Chrome 54 compatibility, files that must never be committed, photo privacy).
+- **Mock first.** Every visual change started as a mock that was approved before any code
+  changed. The mocks are in `docs/mocks/`.
+- **Debugging a real device.** The anonymous diagnostics pipeline (`/api/diag`, D1,
+  `npm run diag`) let Kiro see exactly which step failed on the Android 6 phone.
+
+## Contents
 
 - [Features](#features)
 - [How it works](#how-it-works)
@@ -21,48 +103,43 @@ phone running Chrome 54–60.
 - [Troubleshooting](#troubleshooting)
 - [Known limitations](#known-limitations)
 - [Optional: ESP32 sensor firmware](#optional-esp32-sensor-firmware)
+- [License and credits](#license-and-credits)
 
 ---
 
 ## Features
 
-**Camera page** (runs on the phone at the plant, `/phone/`, short links `/c` and `/cam`)
+| Route | Page | Access |
+|---|---|---|
+| `/` | **Landing page.** Pip's tree house, how it works, live warmth and humidity, demo video. | Public |
+| `/dashboard` | **Harvest dashboard.** Pip, hearts, gauges, growth timeline, care tips. Tap the jar for a close-up of the plant. | Public summary |
+| `/welcome` | **Welcome page.** Drawn plant for its stage, live card with verdicts and the phone's battery. | Public summary |
+| `/phone/` (`/c`, `/cam`) | **Camera page** for the phone at the plant. | Write token |
+
+**Camera page**
 - Sends **one update an hour**: it measures leaf colour **on the phone** (only a few numbers are
   sent), then takes a photo for the thermometer if that box is ticked.
 - Sends an extra photo whenever you tap **📷 Send photo** twice.
-- **Resizable leaf frame.** A frame over the live preview picks which part of the picture is checked for
-  leaf colour. Choose Full, Free, 1:1, 4:3, 3:4, 16:9 or 9:16, drag the frame to move it and drag a
-  corner to resize it. The choice is remembered on the phone. Photos for the thermometer still show
-  the whole picture.
+- **Resizable leaf frame.** A frame over the live preview picks which part of the picture is
+  checked for leaf colour (Full, Free, 1:1, 4:3, 3:4, 16:9 or 9:16). The choice is remembered.
 - Optional flash for dark photos: the camera's own photo flash, on only during the capture.
 - Keeps old phones awake and recovers by itself after the phone idles.
-- Works on old Android browsers: scripts are compiled down to Chrome 54, and a small ES5
-  safety net reports if they still fail to start.
+- Scripts are compiled down to Chrome 54, and a small ES5 safety net reports if they still fail.
 - Hidden debug mode (`#debug`), unlocked only by a valid write token.
 
 **Relay** (Cloudflare Worker)
 - Stores the latest readings, the plant name and planting date, and one photo (deleted after 24 h).
 - Reads the thermometer in each photo with Workers AI and saves temperature and humidity.
-- Serves the dashboard and camera page from the same HTTPS address. No CORS needed.
+- Serves every page from the same HTTPS origin, so no CORS is needed.
 - Enforces HTTPS, token checks, per-IP rate limits and strict input validation.
+- Answers byte-range requests for videos, which Safari on iPhone requires.
 
-**Landing page** (`/`)
-- Kiroween-themed page with Pip's tree house, a short "How it works" section and the 30-second
-  demo video. It shows the latest warmth and humidity from the public summary, never the photo.
-**Harvest dashboard** (`/dashboard`)
-- Farm-game style dashboard with Pip the squirrel and the plant in a jar. Tap the jar for a popup
-  with the plant's stage, filled from the live data. Reads the public summary only; no token.
-**Welcome page** (`/welcome`)
-- Anyone with the link sees the drawn plant for its stage and a live card: plant name, growth
-  stage and day, hearts, warmth and air with their verdicts, the camera phone's battery
-  (with a "Plug me in!" warning when it's low or draining fast), and when the camera last reported. No token needed; it reads the
-  public summary only.
-
-**Full dashboard** (React app, needs the read token)
-- Shows the plant's growth stage (Seed → Sprouting → Sprout → Seedling → Grown) from its planting date.
-- Judges warmth and air humidity against what the current stage needs, and suggests the ideal ranges.
-- Shows the latest photo and a battery chip for the camera phone.
-- Shows Basil's mood, hearts and a care tip. Falls back to a built-in simulator when no token is set.
+**Dashboards**
+- Growth stage (Seed → Sprouting → Sprout → Seedling → Grown) from the planting date.
+- Warmth and air humidity judged against what the current stage needs, with the ideal ranges.
+- Pip's mood, hearts and a one- or two-line care tip.
+- The React app also contains a token-protected view with the latest photo and a simulator
+  fallback (`App.tsx`). It is not routed on the live site; see [Known limitations](#known-limitations).
 
 **Diagnostics**
 - Every page load reports anonymous steps and errors (device type, browser, camera steps), so
@@ -84,72 +161,72 @@ flowchart LR
     PHOTOAPI["/api/photo"] --> KV
     PHOTOAPI --> AI[Workers AI<br/>reads the thermometer]
     AI --> KV
-    LATEST["/api/latest"] --> KV
+    SUMMARY["/api/summary"] --> KV
     DIAG["/api/diag"] --> D1[(D1: diagnostics,<br/>7 days)]
   end
 
   LEAF -- "numbers only<br/>(write token)" --> INGEST
   PHOTO -- "JPEG ≤ 300 KB<br/>(write token)" --> PHOTOAPI
-  DASH["Dashboard (/)<br/>any browser"] -- "every 30 s<br/>(read token)" --> LATEST
+  DASH["Landing page and dashboards<br/>any browser"] -- "public, no photo" --> SUMMARY
   Phone -. "anonymous steps" .-> DIAG
 ```
 
 1. **Leaf readings.** Once an hour the camera page takes a 160×120 snapshot in memory, counts
    green versus yellow/brown pixels, throws the image away, and sends a few numbers
    (`green_pct`, `brown_pct`, `leaf_health`, `battery`).
-2. **Thermometer readings.** Right after the hourly reading, a photo (a real camera still, up to 1280 px, JPEG under 300 KB) is sent if
-   **Send a photo every hour** is ticked, and also whenever you tap **📷 Send photo** twice. The relay stores it for 24 hours and asks a vision
-   model (`@cf/mistralai/mistral-small-3.1-24b-instruct`) for the temperature and humidity on the
+2. **Thermometer readings.** Right after the hourly reading, a photo (a real camera still, up to
+   1280 px, JPEG under 300 KB) is sent if **Send a photo every hour** is ticked, and also whenever
+   you tap **📷 Send photo** twice. The relay stores it for 24 hours and asks a vision model
+   (`@cf/mistralai/mistral-small-3.1-24b-instruct`) for the temperature and humidity on the
    display. Both numbers must be read and plausible (−20 to 60 °C, 0 to 100 %) or nothing is saved.
 3. **Outdoor option.** If the camera page is set to *Outdoors*, it also fetches local weather
    from Open-Meteo using rounded coordinates. The coordinates are never sent to the relay.
-4. **Dashboard.** Polls `/api/latest` every 30 seconds with the read token, works out the growth
-   stage from the planting date, and judges the readings against that stage's ideal ranges.
-
+4. **Dashboards.** Read the public `/api/summary`, work out the growth stage from the planting
+   date, and judge the readings against that stage's ideal ranges. The token-protected React view
+   polls `/api/latest` and can show the photo.
 5. **Sprout counts.** After answering the phone, the relay asks the same model to count the sprouts
    among the pebbles and give each one a stage (seed, root showing, two seed leaves, real leaves).
-   The result is stored for the last 48 photos and read with `npm run sprouts`; it is not shown on
-   the dashboard.
+   The result is stored for the last 48 photos and read with `npm run sprouts`.
 
 Nothing in the data path depends on a computer being on: the phone talks to Cloudflare, and the
-dashboard reads from Cloudflare.
+dashboards read from Cloudflare.
 
 ---
 
 ## Repository layout
 
 ```
-dashboard/                 Dashboard (React + TypeScript + Vite) and the phone pages
+.kiro/steering/            Kiro steering: layout, rules and deploy command
+dashboard/                 Web pages (React + TypeScript + Vite, plus static pages)
   src/
-    App.tsx                Main screen: plant, growth bar, conditions panel, dialog
+    App.tsx                Token-protected view: plant, growth bar, conditions panel, photo
+    Welcome.tsx            Welcome page (/welcome)
     growth.ts              Growth stages from the planting date
     conditions.ts          Ideal warmth/humidity per stage, and the health verdict
     plantHealth.ts         Generic health scoring (simulator and preview buttons)
     hooks/usePlantData.ts  Polls the relay; falls back to the simulator
-    components/            GrowthSprite (cup of pebbles), PlantSprite (potted plant)
+    components/            GrowthSprite (jar of pebbles), PlantSprite (potted plant)
   public/
-    about/                 Landing page (served at /): index.html, scene.jpg, demo.mp4 (720p copy)
+    about/                 Landing page (served at /): index.html, scene.jpg, demo.mp4 (720p)
     harvest/               Harvest dashboard (served at /dashboard): harvest.js/.css, jarpop.js
     phone/                 Camera page: index.html, phone.js, compat.js, keepawake.mp4
-    diag.js                Anonymous diagnostics client, used by both pages
+    diag.js                Anonymous diagnostics client
     _headers               Security headers (CSP, frame and referrer policy)
   scripts/legacy-scripts.mjs   Compiles phone scripts to Chrome 54 and checks the result
 relay/                     Cloudflare Worker
-  src/index.js             API, validation, rate limits, AI reading, static file serving
-  wrangler.toml            Bindings: static assets, KV, D1, Workers AI, Durable Object, rate limiter, cron
+  src/index.js             API, validation, rate limits, AI reading, static files, routes
+  wrangler.toml            Bindings: assets, KV, D1, Workers AI, Durable Object, rate limiter, cron
   migrations/0001_diag.sql D1 schema for diagnostics
-  scripts/diag.mjs         `npm run diag`: diagnostics grouped by visit
-  scripts/photo.mjs        `npm run photo`: download the latest photo
+  scripts/                 `npm run diag`, `npm run photo`, `npm run sprouts`
 demo/
   pip-demo.mp4             The 30-second demo video (1080p)
   source/                  Video source: timeline.html, render.mjs, music.py, assets/
-  archive/                 Earlier video versions
 docs/
-  qr/                      QR codes for the dashboard and camera page
   mocks/                   Design mocks (HTML and SVG)
+  qr/                      QR codes for the dashboard and camera page
   screenshots/             Camera page screenshots
 devpost/                   Kiroween 2026 submission: write-up, checklist, screenshots
-src/, include/, platformio.ini   Optional ESP32 firmware (see the last section)
+src/, include/, platformio.ini   Optional ESP32 firmware
 ```
 
 ---
@@ -228,7 +305,8 @@ Point the camera so it sees the leaves, and the thermometer display face-on and 
 Open `https://<your-address>/` for the landing page and demo video, and `/dashboard` for the
 Harvest dashboard (tap the jar to see the plant). `/welcome` has the older welcome page with the
 live card.
-The chip under the name shows whether the camera is connected. The preview buttons (Thriving, Okay,
+
+On the welcome page, the chip under the name shows whether the camera is connected. The preview buttons (Thriving, Okay,
 Thirsty, Needs care) show each mood and do not change any data.
 
 ### Maintenance commands (in `relay/`)
@@ -252,10 +330,10 @@ is exact: one Durable Object per IP handles that IP's requests one at a time.
 |---|---|---|
 | `POST /api/ingest` | write | Store numbers from `source: "phone"` or `"sensor"`. Whitelisted fields with fixed ranges, max 1 KB, one write per source every 2 minutes. Server time is used. |
 | `GET /api/latest` | read | Latest phone and sensor readings, plant name and planting date. |
-| `GET /api/summary` | none | Public summary for the welcome page: plant name, planting date, latest warmth and humidity, leaf greenness, camera last-seen time, and the camera phone's battery and charging state. No pixel counts or photos. 60 per minute per IP, cached 30 s. |
+| `GET /api/summary` | none | Public summary for the landing page and dashboards: plant name, planting date, latest warmth and humidity, leaf greenness, camera last-seen time, and the camera phone's battery and charging state. No pixel counts or photos. 60 per minute per IP, cached 30 s. |
 | `POST /api/plant` | write | Set `{ name, planted }`. Name 1–30 characters without `<`, `>` or control characters; real date, not in the future, at most 2 years ago. |
 | `POST /api/photo` | write | `image/jpeg` up to 300 KB, one per minute. Kept 24 hours; the response includes what was read from the thermometer. |
-| `GET /api/photo` | read | The latest photo, for the full dashboard. Never on the public welcome page. |
+| `GET /api/photo` | read | The latest photo, for the token-protected view. Never on a public page. |
 | `POST /api/debug` | write | Shows what is stored and, given a payload, what `/api/ingest` would do. Never writes. |
 | `POST /api/diag` | none | Anonymous diagnostics. Max 4 KB and 10 events per post, 60 events per visit, 3000 per day, 30 posts per minute per IP. Other websites' posts are refused. |
 | `GET /c`, `GET /cam` | none | Redirect to `/phone/`. |
@@ -296,10 +374,10 @@ How the dashboard judges a reading:
 
 **Secrets and access**
 - Two separate tokens: the write token cannot read, and the read token cannot write.
-- The welcome page's summary is public by design. It shows the plant name, planting date, the
+- The public summary (landing page and dashboards) is public by design. It shows the plant name, planting date, the
   latest warmth and humidity, and the camera phone's battery and charging state to anyone with
   the link. Everything else needs a token.
-- Photos are visible on the full dashboard to anyone with the **read token**, so use a strong read
+- Photos are visible in the token-protected view to anyone with the **read token**, so use a strong read
   token if the camera can see people or screens. The relay
   rejects everything if a secret is not configured, and compares tokens in constant time.
 - Tokens are stored in each browser's localStorage. Use them only on your own devices.
@@ -369,6 +447,8 @@ For anything else, run `npm run diag` in `relay/` to see each step a device repo
 ---
 
 ## Known limitations
+- **The token-protected view is not routed.** `/dashboard` now serves the Harvest dashboard, so
+  the React view in `App.tsx` (with the photo) has no address. Use `npm run photo` to see photos.
 - **Leaf health is a colour ratio**, not a plant-health diagnosis. It is ignored until the seedling stage.
 - **Thermometer reading uses AI** and can misread, especially with glare. It is only saved when both
   numbers are plausible, but a wrong-but-plausible value is possible.
@@ -403,3 +483,14 @@ pio device monitor           # prints the board's local address
 On WiFi failure the board keeps retrying in the background, and failed DHT reads are reported as
 `null` rather than 0. The board's `GET /api/readings` returns
 `{"mock":true,"soil_percent":38.2,"humidity_rh":71.0,"temp_c":28.1,"soil_mv":1850}`.
+
+---
+
+## License and credits
+
+Released under the [MIT License](LICENSE). © 2026 Emma Nguyen.
+
+The art direction is inspired by cozy farm games such as Harvest Moon. All artwork, characters
+and music in this repository are original; no assets from those games are used. Harvest Moon is a
+trademark of its respective owner.
+
